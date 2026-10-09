@@ -35,7 +35,7 @@ Return `暂缓定论` and a bounded retrieval or validation plan when:
 
 - no applicable domain pack exists;
 - the pack's critical variables or evidence identity are missing;
-- live source verification is blocked for a decision-sensitive claim;
+- current source verification is required for a new or time-sensitive domain claim and is blocked; bounded interpretation of supplied evidence and conditional diagnostic planning may continue;
 - sources belong to the wrong discipline or context;
 - a controlling safety, ethics, privacy, legal, or regulatory gate is unresolved;
 - the request is clinical diagnosis, treatment, or clinical deployment;

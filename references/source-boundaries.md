@@ -33,7 +33,7 @@ Verify expertise at the level of the current decision. Record the author's or is
 
 Check applicability across population, data source, model class and scale, compute regime, evaluation setting, assumptions, intended use, and date. A source can be reliable yet inapplicable. When contexts differ, state the transfer as an inference and name what would invalidate it.
 
-For drift-sensitive claims, verify current status live and record retrieval time. Historical ledger entries may guide a search but cannot substitute for current access, identity, applicability, and version checks.
+For drift-sensitive claims, verify current status live and record retrieval time. For an unchanged decision, previously inspected sources can be reused after checking that scope and currency still fit. Refresh when the claim or source context changes. A stored summary is not a new live inspection; retain its actual inspection date.
 
 ## Identity and independence
 
@@ -60,7 +60,7 @@ Preserve qualified disagreement. Do not average incompatible recommendations or 
 
 State which condition selects each branch. If the conflict cannot be resolved for the user's setting, use `验证后推进` with a discriminator or `暂缓定论`; never manufacture consensus.
 
-For a decision-changing claim, normally require two independent qualified anchors unless a controlling authoritative standard governs the choice and clearly applies. Coverage must include the strongest accessible support, a plausible counterposition or failure boundary, and the source class most authoritative for the decision. Search volume alone is not coverage.
+For a formal `可直接推进` domain recommendation, retain the writer's two-independent-anchor gate or its narrow controlling-authority exception. A methodological explanation can use one applicable source without asserting consensus; a general-method source cannot establish a project-specific effect. Coverage must include the strongest accessible support, a plausible counterposition or failure boundary, and the source class most authoritative for the decision. Search volume alone is not coverage.
 
 ## Access state and citation support
 

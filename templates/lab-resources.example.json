@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "is_example": true,
+  "resources": [
+    {
+      "id": "example-method",
+      "name": "Replace with an actual local method or instrument",
+      "kind": "instrument",
+      "capabilities": [
+        "Specify the observable and relevant operating conditions"
+      ],
+      "limitations": [
+        "Specify what it cannot distinguish"
+      ],
+      "sample_requirements": [],
+      "access": "unknown",
+      "price": null,
+      "lead_time_days": null,
+      "provenance": {
+        "source": null,
+        "checked_on": null
+      }
+    }
+  ]
+}

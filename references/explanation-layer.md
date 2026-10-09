@@ -1,68 +1,32 @@
-# Adaptive explanation layer
+# Explain the missing link
 
-This layer is part of the decision loop, not a separate teaching mode. First give the adaptive decision card: the default choice, decisive evidence, applicability conditions, and next action. Then offer the most relevant ways to continue. Expand only the help the user requests or the evidence shows is necessary. Never reduce evidence quality when reducing explanation.
+The first job is to answer the researcher's current question. Explanation depth is a communication choice, separate from an assessment of learning.
 
-## Activation
+## Ordinary clarification
 
-Use the complete explanation when the user explicitly says they did not understand or asks to be taught, the decision enters a new domain or concept, the result is counterintuitive, a misconception is visible, or a prior transfer check failed. For routine follow-up where the user has already demonstrated the relevant cue and transfer, use the next recorded support level. If the user has not requested depth and no misunderstanding is visible, keep the explanation behind the default card's continuation offer.
+When the user says “why?”, “too brief”, or “I don't understand”, identify the term or inference that needs explaining. Use the actual variables and results. Expand the causal or logical connection, preserve uncertainty, and stop when that gap is resolved. A short clarification does not require a new search if the relevant sources have already been inspected and remain applicable.
 
-Do not infer ability from silence, verbosity, degree, title, age, language fluency, or identity. When the user skips or declines a check, record `not_observed` or `declined`, never `demonstrated`.
+Prefer a concrete contrast: what observation is compatible with explanation A, what is also compatible with B, and what difference a new test would reveal. Do not merely repeat “more evidence is needed.” Do not invent a mechanism to make the story smoother.
 
-## Complete explanation contract
+Use an analogy only if it makes a specific relationship clearer. Return to the real system immediately and identify where the analogy breaks. An analogy is never evidence. Avoid condescending labels such as “小白版” unless the user asks for that format.
 
-A `full` explanation contains all of these parts, in this order:
+## Deeper teaching
 
-1. **小白版** — explain the decision in ordinary language without replacing uncertainty with certainty.
-2. **当前问题的具体例子** — use the user's actual variables, options, and failure signals.
-3. **专业版** — use accurate terms and state mechanism, assumptions, evidence, applicability, and common misreadings.
-4. **术语映射** — pair each key plain-language phrase with the precise term.
-5. **易错点** — name the most likely confusion and why it changes the decision.
-6. **三个理解问题** — ask for the decisive cue, the reason, and the condition that would change the choice.
-7. **一个迁移题** — change surface details while preserving the decision structure.
+If the user wants a systematic explanation, combine the components that help: plain-language account, worked example from their project, precise terms, assumptions, and a likely misunderstanding. Do not repeat the whole answer in two styles. Offer a practice or transfer question only when the user wants to practice; learning checks are not a condition for receiving research help.
 
-The plain-language and professional layers must reach the same conditional conclusion. Analogies may illuminate structure but never count as evidence, hide a gate, or imply a mechanism that the sources do not establish.
+Do not append a continuation menu to every reply. A concrete next question is useful when it advances the decision; a generic offer is usually unnecessary.
 
-## Four support levels
+## Existing learning records
 
-| Level | What the user sees | When allowed |
-| --- | --- | --- |
-| `full` | All seven parts | Default for explicit teaching, a new domain/concept, contradiction, or a detected misconception |
-| `guided` | Decision and evidence, a shorter concrete explanation, targeted prompts, and one transfer check | Prior understanding is partial or the user needs help applying the decisive cue |
-| `faded` | Decision and evidence plus a brief prompt asking the user to apply the cue before feedback | Prior records show understanding and transfer in a materially similar case |
-| `verification_only` | User decides first; the Skill verifies evidence, conditions, disagreement, and reversal signals | Repeated independent use of the same decision structure is observed |
+The schema-v3 levels remain compatible:
 
-Moving to a less intensive level is allowed only after the user's actual response demonstrates both understanding and transfer. A correct answer produced under heavy hints is not independent transfer. One success does not establish durable mastery.
+| Level | Meaning |
+| --- | --- |
+| `full` | Detailed support appropriate to requested teaching or a substantial misconception |
+| `guided` | A concrete explanation and targeted assistance |
+| `faded` | Less scaffolding after observed understanding and transfer |
+| `verification_only` | User works independently; verify their application |
 
-## Restoration rules
+Record only the components actually shown. `full` no longer means seven compulsory sections or four compulsory questions. A user-requested short answer does not itself change the recorded learning level.
 
-Return to `guided` or `full` when the domain changes, the decision structure changes, new contradictory evidence appears, the user misses a decisive cue, gives a rationale incompatible with the evidence, or fails a transfer question. If the user declines checks, retain the current level; do not punish, block the research action, or claim learning.
-
-## Feedback
-
-Feedback must be specific, timely, and tied to the decision:
-
-- first identify what the user's judgment already captures;
-- identify one consequential missing or misapplied cue;
-- explain how that cue changes the option comparison;
-- preserve legitimate alternatives and expert disagreement;
-- ask for a revised decision only when useful;
-- retain one or two conditional principles that can transfer.
-
-Do not expose hidden chain-of-thought. Provide concise, auditable reasoning summaries grounded in public sources and user-observable statements.
-
-## Continuation offers
-
-After the default card, offer only one or two relevant next-layer help items rather than a generic menu. The available affordances are:
-
-- **讲懂这个判断** — activate the appropriate explanation support and use the user's concrete case;
-- **展开专家依据** — show source identity, exact support, applicability, disagreement, and limits;
-- **比较其他方案** — compare only genuinely live options and the tradeoff that could change the choice;
-- **查看决策记录** — show the seven-key Router and compact schema-v3 record summary.
-
-Phrase these as available assistance, not required homework. Do not imply that the user failed to understand, and do not display all underlying material unless requested.
-
-## Recording
-
-`explanation_support` in each decision record summarizes the support shown and the observed status. `learning-ledger.md` records the fuller observation with a stable learning ID. Use `scripts/research_state.py append-learning-record` with both the expected state and learning-ledger digests. The append is lock-protected, atomic across the ledger and state index, and rolls back the first write if the second fails.
-
-The learning record may be appended before the final decision record and bound to its planned ID. A committed decision may reference only existing learning IDs with the same decision ID, domain, scaffolding level, understanding status, and transfer status.
+Understanding and transfer remain `not_observed` when no evidence was elicited. A declined check is `declined`. Do not infer mastery from agreement, silence, credentials, assisted success, or output length. Reduce the recorded support level only after demonstrated understanding and transfer, and restore support after contradictory evidence or a misconception. Do not add learning records just to satisfy an output ritual.

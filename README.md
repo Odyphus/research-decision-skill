@@ -1,222 +1,155 @@
-# Research Decision Skill｜科研决策 Skill
+# Research Decision｜科研决策
 
-> 不只告诉你下一步做什么，也把有依据的科研判断讲清楚。
+![Research Decision：科研没有标准答案，下一步该怎么走？以 29 Decisions 为线索，连接已有结果、专家经验与下一步判断。](https://raw.githubusercontent.com/Odyphus/research-decision-skill/main/docs/media/hero.jpg)
 
-Research Decision Skill 是一个面向理工科研究的 AI Skill。你告诉它自己正在研究什么、已经做了什么，以及现在拿不准的决定，它会：
+**把下一步的判断讲清楚，也把判断的方法讲给你。**
 
-- 找出此刻真正阻塞研究的关键决策；
-- 实时查找并核验相关领域的公开专家经验；
-- 给出一个有条件的默认建议和下一步行动；
-- 说明哪些新证据会让你继续、转向、停止或重新判断；
-- 在解决当前问题的同时，把专家关注的线索和判断方法讲给你。
+[开始使用](#开始使用) · [66 秒产品视频](#先看一段产品视频) · [29 Decisions 的来历](#为什么是-29-decisions) · [提问示例](QUICKSTART.md) · [English](PRODUCT_INTRO.md)
 
-它不是论文搜索器，也不是替你拍板的“科研算命工具”。它更像一位会查证据、会说明理由、也知道什么时候应该暂缓结论的科研决策教练。
+**[v0.7.0-preview](https://github.com/Odyphus/research-decision-skill/releases/tag/v0.7.0-preview)** · [Apache-2.0](LICENSE) · Codex / Claude Code / Copilot / Cursor / Gemini CLI
 
-## 为什么要做这个 Skill
+实验失败了，是方法不对，还是假设有问题？出现反常结果，是测量误差，还是值得追下去的线索？做了几轮都没有进展，应该继续，还是换个方向？
 
-学校里的题目通常有标准答案，也有相对清楚的解题路径。科研不是这样。
+Research Decision 是一个面向理工科研究的 AI Skill。你告诉 AI 正在研究什么、已经做过什么、现在拿不准什么，它会围绕当前的决定查找相关经验，对照已有证据和现实条件，解释下一步为什么值得做，以及什么新结果会让你改变判断。
 
-实验失败了，是方法有问题，还是假设本身不成立？出现反常结果，是测量误差，还是值得追踪的新线索？一个想法已经做了几轮却效果一般，应该继续优化、缩小主张，还是及时转向？
+## 先看一段产品视频
 
-这些问题真正困难的地方，往往不是“还能做哪些事情”，而是**现在应该作出什么判断，以及什么证据足以支持这个判断**。
+https://github.com/user-attachments/assets/d419080a-ab1c-4741-8e00-108bb2947fb8
 
-诺贝尔奖得主Carl Wieman等人的研究把科学与工程中的专家问题解决过程整理为 29 类关键决策。本项目把这 29 类决策作为一张内部地图：先定位用户当前真正面对的判断，再结合所属学科实时检索公开专家经验。
+**66 秒 · 1080p · 无配音、无旁白 · 配乐与轻音效**
 
-29 个类别本身不是答案。真正有价值的是：专家在相似情境下看到了什么、如何权衡、为什么这样选择，以及什么情况会改变决定。
+[下载原始成片](https://github.com/Odyphus/research-decision-skill/releases/download/v0.7.0-preview/research-decision-66s-1080p.mp4) · [视频说明与画面文字](https://github.com/Odyphus/research-decision-skill/blob/main/docs/promo.md)
 
-## 一分钟开始使用
+视频中的对话、数据和检索过程是为讲解产品编写的示例；卡片空间是演示画面。实际使用入口是你所用 Agent 的对话。
 
-### 1. 安装
+## 为什么是 29 Decisions
 
-最简单的方式，是把下面这句话发给支持 Skills 的 Codex：
+我们在课堂上习惯了有标准答案的题目，科研却常常连第一步也不明确。专家在这种时候会关注哪些信息，先验证哪个假设，又在什么情况下调整方向？
+
+Price、Carl Wieman 与合作者访谈了 **52 位科学家和工程师**，将开放问题中的专家判断归纳为 **29 类相互关联的决策**。这项研究让原本难以描述的判断过程，有了可以讨论和练习的具体内容。[原始研究：Price et al., 2021](https://doi.org/10.1187/cbe.20-12-0276)
+
+这个 Skill 把 29 Decisions 用作一张内部地图：先定位你眼前真正拿不准的判断，再寻找适用的方法与领域资料。无需记住编号，也不会每轮都从 D1 走到 D29。
+
+| 你眼前的困惑 | 需要看清的判断 |
+| --- | --- |
+| “这些结果足够支持我的结论吗？” | **D18：证据的可信程度与偏差**——现有证据支持到哪一步，还有什么替代解释？ |
+| “我该先做哪个测试？” | **D13：需要什么关键信息？**——什么观察能区分候选解释，帮助作出当前决定？ |
+| “还要继续投入这个方向吗？” | **D25：进展与去留**——什么结果值得继续，什么结果提示转向或停止？ |
+
+上面是便于理解的简短转述；完整的产品映射见[决策索引](references/decision-registry.json)。29 类决策提供判断线索，具体研究仍需要领域知识和可核验的证据。
+
+## 开始使用
+
+把下面这段话发给**支持安装 Agent Skills 的 AI Agent**：
 
 ```text
-请从 https://github.com/Odyphus/research-decision-skill 安装这个 Skill。
+请从 https://github.com/Odyphus/research-decision-skill
+安装 Research Decision Skill，并确认你能读取它的 SKILL.md 和参考文件。
 ```
 
-也可以手动克隆到 Codex 的 Skills 目录：
+安装后，开启新对话或按宿主文档刷新 Skill 列表，确认 `research-decision-skill` 已被识别。Codex 可用 `$research-decision-skill`，Claude Code 可用 `/research-decision-skill`；其他 Agent 按各自的方式选择它。
+
+<details>
+<summary><strong>手动安装与各 Agent 的项目路径</strong></summary>
+
+以 Codex 为例，在你的研究项目目录中运行：
 
 ```powershell
-$skillRoot = if ($env:CODEX_HOME) { Join-Path $env:CODEX_HOME 'skills' } else { Join-Path $HOME '.codex\skills' }
-git clone https://github.com/Odyphus/research-decision-skill.git (Join-Path $skillRoot 'research-decision-skill')
+git clone --branch v0.7.0-preview https://github.com/Odyphus/research-decision-skill.git .agents/skills/research-decision-skill
 ```
 
-安装后请开启一个新任务，让 Codex 重新发现 Skill。
+| Agent | 完整 Skill 文件夹放置位置 |
+| --- | --- |
+| Codex | `.agents/skills/research-decision-skill/` |
+| Claude Code | `.claude/skills/research-decision-skill/` |
+| GitHub Copilot | `.github/skills/research-decision-skill/` |
+| Cursor | `.cursor/skills/research-decision-skill/` |
+| Gemini CLI | `.gemini/skills/research-decision-skill/` |
 
-### 2. 提问
+也可以[下载对应宿主的安装包](https://github.com/Odyphus/research-decision-skill/releases/tag/v0.7.0-preview)，将其中完整文件夹放进项目。普通使用不需要 Python；可选的记录与校验工具需要 Python 3.10+。
 
-不需要知道 29D 的编号，也不需要先学会一套固定格式。直接说明真实处境即可：
+这些路径已核对宿主文档；文件布局验证不等于各宿主都已完成行为实测。安装、升级与能力要求见 [INSTALL.md](INSTALL.md) 和[适配说明](references/agent-compatibility.md)。
+
+</details>
+
+然后，直接讲你遇到的研究问题：
 
 ```text
-$research-decision-skill
-
-我正在研究：……
-我已经做了：……
-目前的结果：……
-我现在拿不准的是：……
-现实限制是：……
-
-请帮我判断下一步，并把最关键的判断依据讲懂。
+我合成了三批材料，结果差异很大。
+XRD 和显微成像已经做过，分散条件也固定了。
+这周预算有限，校内可用设备和费用是：……
+我现在该优先排查什么？请说明依据，以及什么结果会改变建议。
 ```
 
-信息不完整也可以先问。Skill 会优先追问一个最能改变判断的问题，不会一上来让你填写一整套表格。
+不必先填一整套表格。已有结果、做过的工作、当前疑问和现实限制，足够让对话开始。设备、价格或排期不知道，就保持未知；也可以按[资源表模板](templates/lab-resources.example.json)整理。
 
-## 一个具体例子
+## 它应该怎样陪你判断
 
-假设你已经连续做了几轮实验，但新方法并没有比现有方法好。你不知道应该继续调参数，还是放弃这个方向。
+**先接住已经做过的工作。** 做过 XRD，就从结果往下判断；继续问“为什么”，就把刚才那一步解释清楚；带回新结果，再更新受影响的判断。
 
-你可以这样问：
+**让建议有据可查。** 关键建议就近给出来源、支持位置与适用条件，并说清哪些是文献里的观点，哪些是对你这个项目的推断。
+
+**把行动和问题连起来。** 推荐一个测试时，解释它能区分哪两种可能，再结合样品、设备、费用和排期决定是否值得做。
+
+下面是一段**编写的交互示例**，用于说明期望的讲解方式：
+
+> **你：** 同一批取了三个样，结果都接近，为什么还要看独立批次？
+>
+> **Research Decision：** 这三个样来自同一次制备，能帮助你了解这一批内部的差异。换一批时，原料、制备过程或测量日期也可能变化，这些变化没有在同批取样里被检验。
+>
+> 如果你想支持“换一批制备也稳定”，就需要观察独立制备后的结果。现有结果仍然有用，只是它能支持的范围更窄；现在还不能据此认定已经存在批次效应。
+>
+> 这里采用的是测量变异分析的思路，依据可查 [NIST 测量过程表征 §2.1.1](https://www.itl.nist.gov/div898/handbook/mpc/section1/mpc11.htm)。独立批次怎样安排，还要结合你的制备与测量条件。
+
+没听懂时，可以接着说：
 
 ```text
-$research-decision-skill
-
-我设计了一个新方法，做了三轮实验，整体效果没有明显超过现有方法。
-我不确定问题出在实验设计、评价方式，还是想法本身。
-我应该继续优化，缩小研究主张，还是转向？
+请用小白版和专业版重新讲，结合我的实验解释，不要跳到别的类比。
 ```
 
-Skill 不会只列出一串“可以继续做的事情”。它会尝试给出类似这样的决策卡：
+[更多使用示例](QUICKSTART.md) · [正反交互示例](examples/good/interaction-pairs.md)
+
+## 专家经验从哪里来
+
+29 Decisions 帮助定位问题，通用研究方法提供判断线索，相关领域的原始资料补上具体依据。领域结论变化时，需要重新查证。
+
+| 层次 | 这一版提供什么 | 去哪里看 |
+| --- | --- | --- |
+| 决策地图 | 非线性的 D1–D29 产品映射 | [决策索引](references/decision-registry.json) |
+| 通用研究方法 | 8 条方法卡、7 条来源记录；涵盖选题、竞争假设、测量、实验设计与可复现实践 | [方法经验库](references/research-practices.md) |
+| 已有开源项目的方法 | 从 5 个项目整理 6 类小范围经验；保留固定版本、应用条件与反例 | [复用经验](references/reused-experience.md) |
+| 你的研究现场 | 已有结果、可用资源与待解决的问题；结合当前领域资料进行判断 | [资源与测试选择](references/resources-and-test-selection.md) |
+
+这里复用的是可追溯的方法，不把整套第三方 Skill 塞进核心。外部能力已安装时，按宿主实际工具调用；没安装时，仍可读取简短方法。通用方法和项目经验都不能替代具体科学结论的证据。
+
+<details>
+<summary><strong>适用领域、项目记录与当前验证范围</strong></summary>
+
+当前配置了九类 STEM 领域包：AI 与机器学习、数学与统计、计算机科学、物理与天文学、化学与材料、工程、生命科学研究、地球与环境科学，以及理工科交叉研究。[各领域范围](references/domain-scope.md)
+
+日常讨论不要求创建文件。长项目可以使用可选工具维护 `.research-decision/` 记录；没有文件能力的宿主依靠当前对话或你带入的交接摘要。跨对话记忆取决于宿主能力与实际保存的内容。[记录说明](references/research-state.md)
+
+这是早期 **Preview**。仓库提供 [16 个公开合成检查案例](evals/cases.jsonl)、[评审方法](evals/README.md)，以及可运行的结构、导出和工具测试：
 
 ```text
-建议：验证后推进
-
-默认选择：先暂停大规模调参，用一个最小判别实验区分“实现问题”和“核心假设不成立”。
-
-为什么：当前结果只能说明完整方案没有产生稳定收益，还不能区分失败发生在哪一层；继续盲目调参的成本较高，而且不会显著减少关键不确定性。
-
-下一步：固定数据、评价指标和主要基线，只改变一个最可能影响核心机制的因素。
-
-改变条件：
-- 如果核心机制在受控条件下仍没有出现，缩小主张或转向；
-- 如果机制出现但整体指标没有提升，检查评价方式和适用场景；
-- 如果结果对随机种子或数据切分高度敏感，先处理稳健性问题。
+python scripts/check_package.py
+python -m unittest discover -s tests -v
 ```
 
-实际回答还会根据当前领域检索公开资料，并给出能够核验的来源。证据不足时，它应明确返回“暂缓定论”，而不是制造专家共识。
+这些检查验证各自对应的范围，不能单独证明回答质量、真人领域专家认可或长期学习效果。目前不声称已经证明能提高科研能力。完整改动见 [CHANGELOG.md](CHANGELOG.md)。
 
-## 它怎样工作
+</details>
 
-```text
-真实科研问题
-  → 定位当前最关键的决策
-  → 加载对应学科的判断规则
-  → 实时搜索并核验公开专家经验
-  → 对照用户已有判断
-  → 给出有条件的建议和一个下一步行动
-  → 说明继续、转向、停止与重访条件
-  → 按需把判断讲懂并留下可审计记录
-```
+## 一起把它打磨好
 
-这里有三个重要原则：
+欢迎反馈：你当时拿不准什么，它提出的哪条建议有帮助，又在哪里没讲清楚。提供宿主、模型、相关前文和实际回答，能让问题更容易复现。
 
-1. **29D 是地图，不是固定流程。** Skill 不会机械地从 D1 走到 D29，而是寻找当前最影响研究有效性的那一个决定。
-2. **专家经验需要实时核验。** 领域结论不会被永久固化成答案库。Skill 会检查来源身份、专业相关性、适用情境、时间、独立性和精确支持位置。
-3. **建议必须带有改变条件。** 科研判断不是永远正确的结论。新证据、异常结果或目标变化都可以触发重新判断。
+[提交使用反馈](https://github.com/Odyphus/research-decision-skill/issues/new?template=behavior-feedback.yml) · [贡献方法与案例](https://github.com/Odyphus/research-decision-skill/blob/main/CONTRIBUTING.md)
 
-## 不只是给建议，也帮助理解
+公开提交前，请移除未公开数据与个人信息。我们更需要能检验判断的案例和带适用边界的经验，而不是一份更长的方法清单。
 
-默认回答会保持简洁：一个建议、关键依据、一个行动，以及改变决定的条件。
+## 来源与许可
 
-如果你说“我没听懂”或要求完整讲解，Skill 可以继续提供：
+研究基础：[Price et al. (2021), *A Detailed Characterization of the Expert Problem-Solving Process in Science and Engineering*](https://doi.org/10.1187/cbe.20-12-0276)。本项目的路由、方法卡、状态与解释设计是原创产品适配，不代表 Price、Wieman 或其合作者的官方产品、授权或背书。
 
-- 小白版解释；
-- 当前问题的具体例子；
-- 使用准确术语的专业版；
-- 小白说法与专业术语的对应关系；
-- 最容易理解错的地方；
-- 3 个理解问题和 1 个迁移题。
-
-小白版与专业版必须得到相同的有条件结论。类比只能帮助理解，不能代替证据。用户没有回答理解问题时，Skill 不会擅自判断“已经掌握”。
-
-## 支持哪些领域
-
-当前 Preview 提供九类理工科领域包：
-
-| 领域 | 当前支持范围 |
-|---|---|
-| AI 与机器学习 | 实验、基线、数据泄漏、证据充分性、异常与转向判断 |
-| 数学与统计 | 证明、反例、形式化论证、模型与统计推断 |
-| 计算机科学 | 系统、算法、软件实验与可复现性 |
-| 物理与天文学 | 理论、测量、仪器、模型与异常解释 |
-| 化学与材料 | 合成、表征、机制、稳定性与材料性能 |
-| 工程 | 需求、约束、方案权衡、验证与确认 |
-| 生命科学研究 | 实验设计、生物学证据与可重复性，不含临床诊疗 |
-| 地球与环境科学 | 观测、模型、尺度、空间与时间证据 |
-| 理工科交叉研究 | 按参与领域中的最低支持状态形成判断 |
-
-未配置领域包的问题可以帮助澄清决策，但不会伪装成已有的领域专家判断。
-
-## 三种行动状态
-
-- `可直接推进`：关键证据与适用条件已经足够清楚；
-- `验证后推进`：方向值得继续，但必须先完成一个能减少关键不确定性的验证；
-- `暂缓定论`：当前证据不足、来源冲突，或存在尚未解决的权限、安全、伦理和有效性问题。
-
-## 适合与不适合的任务
-
-适合：
-
-- 选择研究问题或缩小研究主张；
-- 比较竞争假设；
-- 设计实验、证明或判别性测试；
-- 判断证据是否足够；
-- 解释异常、失败和不稳定结果；
-- 决定继续、转向、停止或重新打开旧决定；
-- 准备面对审稿人或合作者的关键质疑。
-
-不适合：
-
-- 简单查词、翻译、排版和已有方案明确的普通编码；
-- 让 AI 代替伦理审批、数据授权或安全审查；
-- 患者诊断、治疗建议和临床部署授权；
-- 在没有对应领域包和可靠来源时给出确定性专业判断。
-
-## 记录与隐私
-
-在用户允许且项目可写时，Skill 会在项目下维护 `.research-decision/`，记录研究状态、决策过程、证据、开放问题、专家经验和学习观察。写入采用追加记录、预期哈希、原子替换和并发保护；遇到损坏、只读或版本冲突时会降级为只读建议。
-
-
-因此当前版本仍是 Preview。请把建议当作需要核验的决策支持，而不是权威结论。
-
-## 项目结构
-
-```text
-research-decision-skill/
-├── SKILL.md                 # Skill 入口与核心规则
-├── agents/openai.yaml       # 展示信息与调用策略
-├── references/              # 29D、来源治理、领域包和解释层
-├── schemas/                 # 状态与记录的 JSON Schema
-├── scripts/                 # 确定性的状态读写与验证工具
-├── templates/               # 决策、证据和学习记录模板
-├── examples/                # 正反交互示例
-├── QUICKSTART.md            # 快速提问示例
-├── INSTALL.md               # 安装与升级说明
-└── LICENSE                  # Apache-2.0
-```
-
-## 来源与归属
-
-29D 决策地图依据：
-
-> Price, A., Kim, C. J., Burkholder, E. W., Fritz, A. V., & Wieman, C. E. (2021). [A Detailed Characterization of the Expert Problem-Solving Process in Science and Engineering: Guidance for Teaching and Assessment](https://doi.org/10.1187/cbe.20-12-0276). *CBE—Life Sciences Education*, 20(3), ar43.
-
-本项目的跨学科领域包、实时专家检索、来源治理、路由、状态接口和解释层是原创产品适配，不是 Carl Wieman、Price 或其合作者的官方产品，也不代表他们的授权或背书。
-
-论文、Supplement、完整 taxonomy 译文、私人案例、隐藏评测和受限制材料均不包含在本仓库中。详细边界见 [LICENSE_AND_ATTRIBUTION.md](LICENSE_AND_ATTRIBUTION.md) 与 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
-
-## 反馈与贡献
-
-欢迎提交 [Issue](https://github.com/Odyphus/research-decision-skill/issues)，尤其欢迎以下反馈：
-
-- 在什么真实科研决定上使用了它；
-- 哪条建议真正改变了下一步行动；
-- 哪个来源、判断或解释不可靠；
-- 它遗漏了什么重要选项；
-- 哪种情况下应该更早暂缓、转向或停止。
-
-提交公开 Issue 前，请删除未公开研究想法、数据、文件路径、人员信息和其他敏感内容。
-
-## 许可证
-
-原创代码与文字采用 [Apache License 2.0](LICENSE)。被引用的论文与实时检索到的第三方资料保留各自的版权和许可。
-
+原创 Skill 代码与文字采用 [Apache-2.0](LICENSE)；第三方方法保留各自来源与许可，见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) 与[归属说明](LICENSE_AND_ATTRIBUTION.md)。原始论文、完整翻译、私人反馈截图及未公开研究材料不随安装包分发。宣传片工程的单独许可见[视频说明](https://github.com/Odyphus/research-decision-skill/blob/main/docs/promo.md)。

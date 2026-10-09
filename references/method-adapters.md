@@ -1,20 +1,22 @@
 # Method adapters
 
-An adapter supports the current route; it does not silently select another decision. Expert-experience retrieval is the mandatory cross-cutting stage in [expert-decision-loop.md](expert-decision-loop.md), not an eighth adapter. For any substantive supported-STEM decision, do not invoke an adapter as a substitute for current source search and verification.
+An adapter supports the current route; it does not silently select another decision. Evidence selection and refresh follow [expert-decision-loop.md](expert-decision-loop.md), not an eighth adapter. A follow-up explanation does not restart a new research cycle. New or time-sensitive claims still require relevant source inspection.
 
 Return module, decision_supported, inputs_used, actions, artifacts or evidence, counterevidence, limitations, result_status, and return_signal.
+
+For a matching bottleneck, [reuse an inspected external recipe](reused-experience.md) through these same fields. Check the actual available capability before invoking it, pass the relevant project inputs and constraints, then read its raw results and bring their implication back to this decision. Optional file-binding receipts do not attest execution or scientific validity. Do not substitute a Skill name or a fluent summary for an observed result.
 
 Use the slug as the module value. Display names are documentation only.
 
 ## Common evidence input
 
-Before applying an adapter to a substantive supported-STEM decision, bring forward the current domain pack, search brief, qualified expert-judgment records, conflicts, applicability conditions, and unresolved source gaps. Technical evidence and expert-experience evidence may overlap, but an ordinary paper is not automatically an expert judgment record.
+Before applying an adapter, carry forward the relevant domain pack, existing inspected evidence, conflicts, applicability conditions, and source gaps; refresh only as specified in the expert-decision loop. Technical evidence and expert-experience evidence may overlap, but an ordinary paper is not automatically an expert judgment record.
 
 If the current search does not support a domain recommendation, the adapter may still design a bounded discriminator or retrieval plan. Mark the user-visible result `验证后推进` or `暂缓定论` as warranted; do not manufacture a recommendation. If adapter work uncovers a new hard gate or changes the decision, return to the Router.
 
 ## Common action contract
 
-Instantiate one decision-changing action. Do not present a module slug, tool name, or checklist as the action. Render every label in the response template: unit/estimand; comparator/control; frozen factors; metric/denominator/uncertainty; owner; maximum cost/deadline; artifact; accept/kill rule; and outcome-to-route branch. Use `[UNKNOWN]` for a required value that the project has not supplied and `N/A` only when a field is logically inapplicable. Never drop labels merely to sound concise.
+Instantiate one decision-changing action. Do not present a module slug, tool name, or checklist as the action. When designing the action, account for unit/estimand, controls, factors, metric and uncertainty, responsibility, cost/deadline, resulting artifact, and outcome-to-decision branch. Surface the details needed to understand or execute this step; expand the full specification when requested. Missing execution-critical details deserve a focused question, not a wall of `[UNKNOWN]` fields. For local methods and instrument access use [resources-and-test-selection.md](resources-and-test-selection.md).
 
 For a temporary exception, also record approver, start and expiry, monitoring measure and cadence, rollback trigger, and a rule against automatic extension.
 

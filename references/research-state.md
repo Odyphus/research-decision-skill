@@ -1,6 +1,6 @@
 # Research state
 
-Use `.research-decision/` in the current project. If only the legacy `.research-exploration/` directory exists, continue using it in place; never rename or merge it automatically. If both directories exist, stop writes and report the conflict.
+Persistence is optional. Use `.research-decision/` in the current project when durable records are requested or already in use. Missing optional state is not a write failure. If only the legacy `.research-exploration/` directory exists, continue using it in place; never rename or merge it automatically. If both directories exist, stop writes and report the conflict.
 
 - `research-state.yaml`
 - `decision-trace.md`
@@ -10,6 +10,8 @@ Use `.research-decision/` in the current project. If only the legacy `.research-
 - `open-questions.md`
 
 Schema version 3 uses strict JSON-compatible YAML. Keep stable IDs for claims, hypotheses, experiments, evidence, searches, expert judgments, learning observations, questions, routes, and decisions. `state_revision` starts at 1 and increases by exactly one for each safe state mutation.
+
+The v0.7 writer accepts both the exact legacy Expert Experience Ledger header and the revised header. Existing headers and producer versions are not rewritten. New state uses the revised wording; unknown or damaged headers still fail validation.
 
 ## Domain
 
@@ -38,7 +40,7 @@ Schema v1 and v2 workspaces are accepted only by read-only validation through th
 
 ## Expert and learning ledgers
 
-The Expert Experience Ledger remains append-only. `search_run` records a real-time search attempt and `expert_judgment` records one canonical, source-grounded perspective with a precise locator. Historical entries can seed queries but cannot replace current verification.
+The Expert Experience Ledger remains append-only. `search_run` records a real-time search attempt and `expert_judgment` records one canonical, source-grounded perspective with a precise locator. Follow-up explanations may reuse applicable inspected evidence without appending another decision. New formal decisions require their own real source-check/search runs; do not relabel historical runs or bind them to a different decision.
 
 The Learning Ledger is append-only. Each `learning_record` stores its decision and domain, current and next support level, activation reasons, demonstrated cues, observed understanding and transfer, gaps, misconceptions, and time. `not_observed` is mandatory when the user does not answer. Support may fade only after both understanding and transfer are demonstrated. A misconception or failed transfer restores `full` or `guided` support.
 
@@ -53,7 +55,7 @@ The Router retains exactly seven fields. A complete v3 decision record adds two 
 
 The explanation summary and linked learning record must agree. An empty learning list is valid when no check was recorded; it never implies mastery.
 
-`search_run_ids` remains nonempty for substantive decisions because it records the mandatory live search attempt, including a blocked attempt. With no usable expert judgment, action status must be `暂缓定论`.
+`search_run_ids` remains nonempty for new formally committed substantive decisions. Each run is bound to that decision record and must describe an actual search/source-check attempt, including a blocked attempt. If no attempt is possible, leave the new cycle uncommitted. An explanatory follow-up does not create a new decision or run. With no usable expert judgment, action status must be `暂缓定论`.
 
 `可直接推进` remains a strict evidence gate: sufficient coverage, no unresolved material conflict, precise support, and either two identity-distinct independent anchors or one genuinely controlling authority with a matching issuer, scope, and stable locator. Otherwise use `验证后推进` or `暂缓定论`.
 

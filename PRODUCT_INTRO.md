@@ -1,9 +1,13 @@
 # Research Decision Skill
 
-Research Decision helps with the research judgment that matters now—and explains the expert cues behind it.
+Research Decision helps researchers choose the next useful step from their actual observations, source-backed methods, and available resources.
 
-It uses the nonlinear D1–D29 map to locate the current decision, loads the matching STEM domain pack, verifies current public expert judgment, compares that judgment with the user's own reasoning, and recommends a bounded next action with explicit change conditions.
+It uses the nonlinear D1–D29 map internally, carries forward completed work, checks the evidence needed for the current judgment, and explains why a proposed action could change that judgment. Follow-up explanations stay with the user's concrete variables instead of restarting a fixed workflow.
 
-The default answer gives one conditional recommendation, the decisive basis, and one next action with observable continue, pivot, stop, or revisit conditions. It then offers optional help: explain the judgment, expand the expert evidence, compare live alternatives, or show the decision record.
+The v0.7.0-preview release includes eight research-practice cards linked to seven source records, six bounded method adaptations from five pinned open-source projects, an optional local resource catalog, sixteen public synthetic behavior cases, and portable exports for documented Agent Skills hosts. These counts describe packaged materials, not measured effectiveness.
 
-`v0.5.0-preview` supports nine STEM domain states and remains a public Preview. Human domain-expert review and real learning-transfer effectiveness are `not_run`. Invoke it explicitly with `$research-decision-skill`.
+The same core instructions work at different capability levels; source access, persistence, and automatic discovery depend on the host. Human domain-expert review, broad cross-model evaluation, and durable learning-transfer effectiveness remain unestablished. This is an original product adaptation, not an official Wieman/Price product.
+
+Start with the [installation guide](INSTALL.md), then describe what you are researching, what you have already tried, your results, and the decision you are unsure about. You can ask for a plain-language explanation followed by the technical version.
+
+[Chinese homepage](README.md) · [Quick start](QUICKSTART.md) · [Download v0.7.0-preview](https://github.com/Odyphus/research-decision-skill/releases/tag/v0.7.0-preview)

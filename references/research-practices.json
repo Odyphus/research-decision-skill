@@ -1,0 +1,256 @@
+{
+  "schema_version": 1,
+  "curated_on": "2026-10-08",
+  "status": "curated_seed_not_expert_validated",
+  "notice": "Original concise paraphrases and product applications. No full papers or universal prescriptions. Inspection dates are historical provenance, not a live check in a later session. Shared independence groups must not be double-counted.",
+  "sources": [
+    {
+      "id": "S-PRICE-2021",
+      "title": "A Detailed Characterization of the Expert Problem-Solving Process in Science and Engineering",
+      "authors": "Argenta Price, Candice J. Kim, Eric W. Burkholder, Amy V. Fritz, Carl E. Wieman",
+      "year": 2021,
+      "doi": "10.1187/cbe.20-12-0276",
+      "url": "https://doi.org/10.1187/cbe.20-12-0276",
+      "inspected_url": "https://arxiv.org/abs/2005.11463",
+      "locator": "Abstract, interview findings and domain-specific predictive models",
+      "source_kind": "interview_study",
+      "access": "abstract_verified",
+      "independence_group": "price-wieman-interviews",
+      "scope": "Interview-derived framework; not an evaluation of this Skill.",
+      "inspected_on": "2026-10-08"
+    },
+    {
+      "id": "S-ALON-2009",
+      "title": "How To Choose a Good Scientific Problem",
+      "authors": "Uri Alon",
+      "year": 2009,
+      "doi": "10.1016/j.molcel.2009.09.013",
+      "url": "https://doi.org/10.1016/j.molcel.2009.09.013",
+      "inspected_url": "https://li.me.jhu.edu/wp-content/uploads/Alon_2009.pdf",
+      "locator": "p. 726, The Two Dimensions of Problem Choice; pp. 726-727, Take Your Time",
+      "source_kind": "expert_essay",
+      "access": "passage_verified",
+      "independence_group": "alon-essay",
+      "scope": "A researcher and mentor's account; not a controlled trial. Author-lab page confirms attribution; full passage inspected in the JHU-hosted article copy after intermittent author-site access.",
+      "inspected_on": "2026-10-08"
+    },
+    {
+      "id": "S-PLATT-1964",
+      "title": "Strong Inference",
+      "authors": "John R. Platt",
+      "year": 1964,
+      "doi": "10.1126/science.146.3642.347",
+      "url": "https://doi.org/10.1126/science.146.3642.347",
+      "inspected_url": "https://pages.cs.wisc.edu/~markhill/science64_strong_inference.pdf",
+      "locator": "p. 347, opening numbered steps 1-3; university-hosted transcription",
+      "source_kind": "methodological_essay",
+      "access": "passage_verified",
+      "independence_group": "platt-essay",
+      "scope": "Historical methodological argument. Inspected transcription warns about punctuation fidelity; paraphrase only. Not universal proof that all science fits decisive falsification.",
+      "inspected_on": "2026-10-08"
+    },
+    {
+      "id": "S-NIST-MEASURE",
+      "title": "NIST/SEMATECH e-Handbook: What are the issues for characterization?",
+      "authors": "NIST/SEMATECH",
+      "year": null,
+      "doi": null,
+      "url": "https://www.itl.nist.gov/div898/handbook/mpc/section1/mpc11.htm",
+      "inspected_url": "https://www.itl.nist.gov/div898/handbook/mpc/section1/mpc11.htm",
+      "locator": "Section 2.1.1, Bias, variability and uncertainty; Scope is limited to ongoing processes",
+      "source_kind": "institutional_method_guidance",
+      "access": "passage_verified",
+      "independence_group": "nist-handbook",
+      "scope": "Primarily ongoing measurement processes; special/destructive tests need additional design.",
+      "inspected_on": "2026-10-08"
+    },
+    {
+      "id": "S-NIST-DESIGN",
+      "title": "NIST/SEMATECH e-Handbook: How do you select an experimental design?",
+      "authors": "NIST/SEMATECH",
+      "year": null,
+      "doi": null,
+      "url": "https://www.itl.nist.gov/div898/handbook/pri/section3/pri33.htm",
+      "inspected_url": "https://www.itl.nist.gov/div898/handbook/pri/section3/pri33.htm",
+      "locator": "Section 5.3.3, Experimental Design Objectives; Table 3.1; final resource and spare-run paragraphs",
+      "source_kind": "institutional_method_guidance",
+      "access": "passage_verified",
+      "independence_group": "nist-handbook",
+      "scope": "Designed experiments under applicable assumptions; not a local equipment or price catalog.",
+      "inspected_on": "2026-10-08"
+    },
+    {
+      "id": "S-NOSEK-2018",
+      "title": "The preregistration revolution",
+      "authors": "Brian A. Nosek, Charles R. Ebersole, Alexander C. DeHaven, David T. Mellor",
+      "year": 2018,
+      "doi": "10.1073/pnas.1708274114",
+      "url": "https://doi.org/10.1073/pnas.1708274114",
+      "inspected_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5856500/",
+      "locator": "Introduction; Preregistration Distinguishes Prediction and Postdiction; Preregistration in Practice",
+      "source_kind": "methodological_article",
+      "access": "passage_verified",
+      "independence_group": "nosek-preregistration",
+      "scope": "Distinguishes prediction from explanation after seeing data; the 2018 article explicitly limits empirical evidence for superiority. Does not prohibit exploratory research.",
+      "inspected_on": "2026-10-08"
+    },
+    {
+      "id": "S-SANDVE-2013",
+      "title": "Ten Simple Rules for Reproducible Computational Research",
+      "authors": "Geir Kjetil Sandve, Anton Nekrutenko, James Taylor, Eivind Hovig",
+      "year": 2013,
+      "doi": "10.1371/journal.pcbi.1003285",
+      "url": "https://doi.org/10.1371/journal.pcbi.1003285",
+      "inspected_url": "https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1003285",
+      "locator": "Rules 1, 6, 7, and 9",
+      "source_kind": "practice_guidance",
+      "access": "passage_verified",
+      "independence_group": "sandve-reproducibility",
+      "scope": "Computational provenance and repeatability; reproducibility alone does not establish scientific validity.",
+      "inspected_on": "2026-10-08"
+    }
+  ],
+  "cards": [
+    {
+      "id": "RP-01",
+      "title": "先明确要增加什么知识，再权衡能否做成",
+      "trigger": "Choosing between research directions",
+      "decision_ids": [
+        "D1",
+        "D2",
+        "D3"
+      ],
+      "source_ids": [
+        "S-ALON-2009"
+      ],
+      "source_principle": "Compare expected knowledge gain with feasibility given skills, technology, and time.",
+      "application": "Ask what a feasible first result would teach; compare live projects without inventing numeric scores.",
+      "limits": "Author experience, not a universal ranking formula. Do not impose a three-month wait on every project.",
+      "check_question": "What would we learn, and what prerequisite makes that learning feasible?"
+    },
+    {
+      "id": "RP-02",
+      "title": "让竞争解释对同一个测试作出不同预测",
+      "trigger": "Mechanism or causal interpretation",
+      "decision_ids": [
+        "D4",
+        "D5",
+        "D6",
+        "D10",
+        "D19"
+      ],
+      "source_ids": [
+        "S-PLATT-1964"
+      ],
+      "source_principle": "Develop competing hypotheses and tests whose possible outcomes exclude alternatives.",
+      "application": "Separate the proposed mechanism, no-target-effect account, and strongest rival; choose a discriminating observable.",
+      "limits": "Noisy or underdetermined systems may need cumulative evidence. One nondetection is not automatic falsification.",
+      "check_question": "Which result would weaken the favored explanation rather than merely fit it?"
+    },
+    {
+      "id": "RP-03",
+      "title": "先确认测量过程，再解释微小差异",
+      "trigger": "Small effects, unstable measurements, or conflicting runs",
+      "decision_ids": [
+        "D12",
+        "D16",
+        "D18"
+      ],
+      "source_ids": [
+        "S-NIST-MEASURE"
+      ],
+      "source_principle": "Assess bias, short-term precision, longer-term variation, and uncertainty.",
+      "application": "Check reference/blank behavior and relevant variation before attributing a difference to the target system.",
+      "limits": "Repeated readings do not by themselves measure between-batch variation. The cited section primarily covers ongoing processes.",
+      "check_question": "Could the measurement process plausibly account for this difference?"
+    },
+    {
+      "id": "RP-04",
+      "title": "按实验目的选择设计，不默认逐个调参",
+      "trigger": "Planning comparisons, screening, or optimization",
+      "decision_ids": [
+        "D11",
+        "D12",
+        "D13",
+        "D14"
+      ],
+      "source_ids": [
+        "S-NIST-DESIGN"
+      ],
+      "source_principle": "Match a design to its objective and factors: comparison, screening, response surface, mixture, or regression.",
+      "application": "Clarify whether the next experiment distinguishes explanations or optimizes a response; use a suitable contrast.",
+      "limits": "A design label does not establish assumptions or statistical power. Single-factor changes do not generally identify interactions.",
+      "check_question": "Which choice will the experiment change?"
+    },
+    {
+      "id": "RP-05",
+      "title": "把资源留给真正能改变判断的测试",
+      "trigger": "Limited budget, time, samples, or instrument access",
+      "decision_ids": [
+        "D3",
+        "D13",
+        "D15"
+      ],
+      "source_ids": [
+        "S-NIST-DESIGN"
+      ],
+      "source_principle": "Design selection depends on resources and error control; reserve capacity for informative additional or failed runs.",
+      "application": "Compare discriminating power with verified local cost, wait, and sample needs; stage tests when useful.",
+      "limits": "The handbook gives no university inventory or price. A cheap nondiscriminating test is not necessarily useful.",
+      "check_question": "Can this accessible test alter the next decision within the actual budget?"
+    },
+    {
+      "id": "RP-06",
+      "title": "保留探索发现，也保留它是事后发现的事实",
+      "trigger": "A surprising subgroup or metric appears after inspection",
+      "decision_ids": [
+        "D19",
+        "D21",
+        "D23",
+        "D26"
+      ],
+      "source_ids": [
+        "S-NOSEK-2018"
+      ],
+      "source_principle": "Distinguish hypotheses generated from observed data from predictions tested on new observations.",
+      "application": "Keep the original claim and analysis; label the new lead exploratory and specify a future check.",
+      "limits": "Preregistration does not guarantee a good design or require suppressing exploration. Do not backdate a plan.",
+      "check_question": "Was this prediction specified before these outcomes were known?"
+    },
+    {
+      "id": "RP-07",
+      "title": "每个重要结论都能回到产生它的结果",
+      "trigger": "Comparing runs or preparing a scientific claim",
+      "decision_ids": [
+        "D16",
+        "D18",
+        "D21",
+        "D28"
+      ],
+      "source_ids": [
+        "S-SANDVE-2013"
+      ],
+      "source_principle": "Track how results were produced and connect statements to the underlying results.",
+      "application": "Retain relevant inputs, versions, settings, seeds, raw values, and claim-to-result links.",
+      "limits": "Reproducing an output does not validate its interpretation or generalization.",
+      "check_question": "Can another run recover the evidence for this exact statement?"
+    },
+    {
+      "id": "RP-08",
+      "title": "通用决策结构需要领域知识才能落地",
+      "trigger": "Applying a familiar research method in a new discipline",
+      "decision_ids": [
+        "D4",
+        "D6",
+        "D23"
+      ],
+      "source_ids": [
+        "S-PRICE-2021"
+      ],
+      "source_principle": "The interview study describes shared decision types whose application relies on domain-specific predictive models.",
+      "application": "Use the map to locate the question; obtain the subject-specific predictions and evidence requirements separately.",
+      "limits": "The abstract supports this framing, not every detailed taxonomy claim or this product's effectiveness.",
+      "check_question": "What domain-specific prediction makes this general rule useful here?"
+    }
+  ]
+}

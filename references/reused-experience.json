@@ -1,0 +1,219 @@
+{
+  "schema_version": 1,
+  "curated_on": "2026-10-09",
+  "status": "attributed_project_recipes_not_human_expert_validated",
+  "notice": "Original bounded adaptations of inspected MIT project guidance. Method sources do not establish a project finding or independent expert consensus. Historical inspection is not a live lookup. No upstream Skill bodies or executables are vendored.",
+  "sources": [
+    {
+      "id": "RX-S-KD",
+      "repository": "K-Dense-AI/scientific-agent-skills",
+      "path": "skills/experimental-design/SKILL.md",
+      "commit": "92ace75ac21efe19a620434e0ca4e356081fe807",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/92ace75ac21efe19a620434e0ca4e356081fe807/skills/experimental-design/SKILL.md",
+      "locator": "Choosing a design; The mistakes that ruin studies; Workflow",
+      "source_sha256": "db2de0f3d29b7729776a91e923c9c83801298f5ad8e88fe44570045fbefcc248",
+      "inspected_on": "2026-10-09",
+      "access": "selected_passages_inspected",
+      "source_kind": "project_method_recipe",
+      "evidence_role": "method_only",
+      "expert_validation": "not_established",
+      "lineage": "Project-maintained experimental-design guidance. The source lists Fisher, Montgomery, Hurlbert and Lazic; those works were not newly inspected for this seed.",
+      "independence_group": "project:K-Dense-AI/scientific-agent-skills",
+      "license": "MIT",
+      "license_url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/92ace75ac21efe19a620434e0ca4e356081fe807/LICENSE.md",
+      "copyright": "2025 K-Dense Inc."
+    },
+    {
+      "id": "RX-S-ARIS",
+      "repository": "wanshuiyin/Auto-claude-code-research-in-sleep",
+      "path": "skills/experiment-audit/SKILL.md",
+      "commit": "26b95cfa0d8747078e9e43b42e20952709e561b8",
+      "url": "https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep/blob/26b95cfa0d8747078e9e43b42e20952709e561b8/skills/experiment-audit/SKILL.md",
+      "locator": "Step 2: C. Result File Existence; D. Dead Code Detection; E. Scope Assessment",
+      "source_sha256": "dd5c2405aaae472cf2020f16fbd1b02b431874d8353a65a8aa4c102a65f5aef2",
+      "inspected_on": "2026-10-09",
+      "access": "selected_passages_inspected",
+      "source_kind": "project_method_recipe",
+      "evidence_role": "method_only",
+      "expert_validation": "not_established",
+      "lineage": "Project workflow for tracing claims to artifacts, not empirical validation of its review system.",
+      "independence_group": "project:wanshuiyin/Auto-claude-code-research-in-sleep",
+      "license": "MIT",
+      "license_url": "https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep/blob/26b95cfa0d8747078e9e43b42e20952709e561b8/LICENSE",
+      "copyright": "2026 wanshuiyin"
+    },
+    {
+      "id": "RX-S-SCHOLAR",
+      "repository": "Galaxy-Dawn/claude-scholar",
+      "path": "skills/results-analysis/SKILL.md",
+      "commit": "903787345d6aec134086afa2b97715a78fbde519",
+      "url": "https://github.com/Galaxy-Dawn/claude-scholar/blob/903787345d6aec134086afa2b97715a78fbde519/skills/results-analysis/SKILL.md",
+      "locator": "Inventory and validate artifacts; Write analysis artifacts / Claim Candidates",
+      "source_sha256": "2232f74d141fad4a3e23635be0109217713d34bf0cb7be8d120e6296f4b79782",
+      "inspected_on": "2026-10-09",
+      "access": "selected_passages_inspected",
+      "source_kind": "project_method_recipe",
+      "evidence_role": "method_only",
+      "expert_validation": "not_established",
+      "lineage": "Project-maintained guidance for ML/AI analysis and bounded claim wording, not an independent scientific study.",
+      "independence_group": "project:Galaxy-Dawn/claude-scholar",
+      "license": "MIT",
+      "license_url": "https://github.com/Galaxy-Dawn/claude-scholar/blob/903787345d6aec134086afa2b97715a78fbde519/LICENSE",
+      "copyright": "2026 Gaorui Zhang"
+    },
+    {
+      "id": "RX-S-ORCHESTRA",
+      "repository": "Orchestra-Research/AI-Research-SKILLs",
+      "path": "0-autoresearch-skill/SKILL.md",
+      "commit": "773a52944ba4747a18bd4ae9ade53fff041adcbc",
+      "url": "https://github.com/Orchestra-Research/AI-Research-SKILLs/blob/773a52944ba4747a18bd4ae9ade53fff041adcbc/0-autoresearch-skill/SKILL.md",
+      "locator": "The Inner Loop, steps 7-10; findings.md Is Your Project Memory",
+      "source_sha256": "b7ca0d7a6e905da85a8b494d3fe398ac78eaa278854f67b50a34f2b37a9a2b78",
+      "inspected_on": "2026-10-09",
+      "access": "selected_passages_inspected",
+      "source_kind": "project_method_recipe",
+      "evidence_role": "method_only",
+      "expert_validation": "not_established",
+      "lineage": "Project-maintained research workflow. The adaptation does not import continuous autonomous execution or automatic publication.",
+      "independence_group": "project:Orchestra-Research/AI-Research-SKILLs",
+      "license": "MIT",
+      "license_url": "https://github.com/Orchestra-Research/AI-Research-SKILLs/blob/773a52944ba4747a18bd4ae9ade53fff041adcbc/LICENSE",
+      "copyright": "2025 Claude AI Research Skills Contributors"
+    },
+    {
+      "id": "RX-S-WRITING",
+      "repository": "Master-cai/Research-Paper-Writing-Skills",
+      "path": "research-paper-writing/SKILL.md",
+      "commit": "77e7c2c1ba06f7d71844873147665437a03aac1b",
+      "url": "https://github.com/Master-cai/Research-Paper-Writing-Skills/blob/77e7c2c1ba06f7d71844873147665437a03aac1b/research-paper-writing/SKILL.md",
+      "locator": "Paragraph Clarity Check; Section Guides; Execution Rules 5 and 7",
+      "source_sha256": "62ef11c06f2796c74e55ab24908ed31bafebfa0f1b736499d1615ac374cf7f6d",
+      "inspected_on": "2026-10-09",
+      "access": "selected_passages_inspected",
+      "source_kind": "project_method_recipe",
+      "evidence_role": "method_only",
+      "expert_validation": "not_established",
+      "lineage": "The upstream README attributes most writing knowledge to Peng Sida's open notes. This seed inspects the repository, not a new independent reading of all original notes. Applying paragraph checks to conversational explanations is this product's adaptation.",
+      "independence_group": "project:Master-cai/Research-Paper-Writing-Skills",
+      "license": "MIT",
+      "license_url": "https://github.com/Master-cai/Research-Paper-Writing-Skills/blob/77e7c2c1ba06f7d71844873147665437a03aac1b/LICENSE",
+      "copyright": "2026 Master-cai"
+    }
+  ],
+  "cards": [
+    {
+      "id": "RX-01",
+      "title": "先确定独立实验单位，再数重复次数",
+      "task": "independent-units",
+      "source_ids": [
+        "RX-S-KD"
+      ],
+      "upstream_principle": "Replication follows the treatment or sampling unit; nested observations do not create new independent units.",
+      "application": "写出条件施加在哪一层、观测发生在哪一层。分别记录批次、样品和重复读数；先回答当前数据支持批内稳定、跨批稳定还是条件效应，再决定追加哪一种重复。",
+      "needed_context": [
+        "处理或分组的层级",
+        "批次、样品与读数的嵌套关系",
+        "想推广到的范围"
+      ],
+      "discriminating_check": "需要跨批结论时，增加独立制备的批次并保留批次信息；不能用同批多读数补足跨批证据。",
+      "limits": "独立单位由实际设计决定，不一律等于批次；一批材料也可能随机接受多个处理。此卡不提供通用样本量或显著性结论。",
+      "example": "一批薄膜取三个位置：可描述这一批的位置差异，尚不能估计制备批次之间的波动。",
+      "counterexample": "四个独立批次各自随机接受两个处理：不能丢掉配对结构，把所有读数当互不相关，也不能简单宣称只有一个实验单位。"
+    },
+    {
+      "id": "RX-02",
+      "title": "按本次要回答的问题选择实验对照",
+      "task": "design-contrast",
+      "source_ids": [
+        "RX-S-KD"
+      ],
+      "upstream_principle": "Choose the design from the question, independent units, nuisance factors and desired interactions.",
+      "application": "先区分比较既定条件、筛选因素、估计交互或优化响应。把每项主要对照接到一个可能改变的决定；批次、日期和操作顺序可能影响结果时，选择相应随机化或区组，而不是追加一串表征名称。",
+      "needed_context": [
+        "当前备选解释或方案",
+        "需要区分的可观测结果",
+        "实验单位及可控因素",
+        "已知资源条件"
+      ],
+      "discriminating_check": "写出同一个测试下各备选的不同预测；若预测不可区分，先改测试设计。",
+      "limits": "设计名称不能保证假设、功效或可执行性；不自动强制因子设计、昂贵表征或固定样本量。",
+      "example": "需要区分吸收变化与内部输运变化时，先明确各测量观测的量、归一化条件与对应预测。",
+      "counterexample": "用户只问上一句是什么意思：不生成新设计，也不重新查仪器。"
+    },
+    {
+      "id": "RX-03",
+      "title": "从每个比较数字追到实际结果文件",
+      "task": "audit-results",
+      "source_ids": [
+        "RX-S-ARIS"
+      ],
+      "upstream_principle": "Check result-file existence, metric keys, exact values, evaluation scope, and whether relevant code ran.",
+      "application": "对改变决定的数字检查原始文件、指标名、单位、分母、输入版本及生成过程。区分已运行的日志、拟定脚本和手填演示值；校验文件绑定后仍单独检查计算与科学解释。",
+      "needed_context": [
+        "原始输入与实际输出路径",
+        "指标定义和比较范围",
+        "已执行过程的证据或其缺口"
+      ],
+      "discriminating_check": "重新从原始输出取数，核对摘要中的数值和对应比较；找不到输出时保持结果待核对。",
+      "limits": "文件存在和哈希相同只证明当前字节一致，不证明代码已执行、统计正确或结论成立；模拟与人工构造数据必须保留标签。",
+      "example": "微电网摘要称 P99 满足约束，应读取对应控制器和验证期的延迟记录，而不是只看平均耗时。",
+      "counterexample": "只有一段结果摘要却没有日志：不能虚构复算，更不能把已写好的代码当成已运行结果。"
+    },
+    {
+      "id": "RX-04",
+      "title": "给结论设定与证据相称的表达范围",
+      "task": "scope-claims",
+      "source_ids": [
+        "RX-S-SCHOLAR"
+      ],
+      "upstream_principle": "A claim candidate carries evidence, permissible wording, stronger wording not justified, uncertainty, and a next check.",
+      "application": "先确定观测及其适用条件，再决定可以怎么说、哪些更强说法尚无依据，并给出能改变该边界的下一项检查。普通回答把这些联系写成连贯解释，不强制展示字段表。",
+      "needed_context": [
+        "当前准确观测及不确定性",
+        "希望支持的主张",
+        "比较单位、范围与限制"
+      ],
+      "discriminating_check": "把当前措辞逐项对照证据：描述、关联、因果、机理和泛化是否发生了无依据升级。",
+      "limits": "“未分辨出差异”不同于“证明无效”；固定 95% CI 或显著性检验并非所有问题都适用。没有原始数据时不补造统计量。",
+      "example": "观察差异小于已报告重复波动，可收束为当前测量尚未分辨出稳定提升，不能直接写完全没有提升。",
+      "counterexample": "一段冻结验证期优于基线，不足以写在所有工况下都更好。"
+    },
+    {
+      "id": "RX-05",
+      "title": "复用失败路径时保留条件和重试理由",
+      "task": "reuse-failures",
+      "source_ids": [
+        "RX-S-ORCHESTRA"
+      ],
+      "upstream_principle": "Record what a negative outcome rules out and retain actionable lessons, constraints, and unresolved questions across sessions.",
+      "application": "从已有实验和决定中提取失败时的输入、条件、排除范围与仍未解的问题。新建议如果重复旧路径，先说明当前变化为何值得重试；条件未变就优先补剩余缺口。",
+      "needed_context": [
+        "相关的历史实验与真实结果",
+        "当时约束和失败条件",
+        "本轮发生的变化"
+      ],
+      "discriminating_check": "将新动作与旧动作按条件对比；没有新条件或新观测目标时，不把重复试验包装成新方向。",
+      "limits": "一次环境错误不等于方法无效；一次阴性结果也不排除所有参数和场景。记录留在当前项目，不能自动写入全局 Skill 作为定律。",
+      "example": "细动作网格在冻结验证期不占优时，先定位差异与约束变化，避免无条件重复全量搜索。",
+      "counterexample": "之前因依赖缺失未跑成、现在环境已修好：可重试，不能沿用“方法失败”的记录来禁止运行。"
+    },
+    {
+      "id": "RX-06",
+      "title": "围绕当前疑问补足一句话的逻辑",
+      "task": "explain-reasoning",
+      "source_ids": [
+        "RX-S-WRITING"
+      ],
+      "upstream_principle": "Use one paragraph message, self-contained terms, and explicit logical links; check claims against their supporting evidence.",
+      "application": "把论文段落检查改用于解释：先回应用户不懂的那句话，再用当前样品、变量和结果说明观测怎样连接到判断。只展开缺失的一环；必要时定义术语，避免跳到远处的生活类比。",
+      "needed_context": [
+        "用户正在追问的原句",
+        "同一判断已经使用的结果与依据"
+      ],
+      "discriminating_check": "每句话是否服务于这一个疑问；是否能顺着实际观测读到结论，而不需要读者自行补中间推理。",
+      "limits": "这是本项目将写作经验应用于对话的适配，未证明改善理解；不机械要求所有段落同一格式，不主动代写论文，不启动新的研究流程。",
+      "example": "解释为什么平均耗时达标仍不能保证 P99 达标时，直接区分这两个量在当前部署约束中的含义。",
+      "counterexample": "用户报告了新数据导致结论可能改变：先更新判断，不能只润色原来的说法。"
+    }
+  ]
+}

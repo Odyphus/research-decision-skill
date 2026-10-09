@@ -23,9 +23,9 @@ from typing import Any, Iterable, Iterator, Mapping, Sequence
 
 
 SCHEMA_VERSION = 3
-SKILL_VERSION = "0.5.0-preview"
+SKILL_VERSION = "0.7.0-preview"
 SUPPORTED_SKILL_VERSIONS = frozenset(
-    {"0.3.0-preview", "0.4.0-preview", SKILL_VERSION}
+    {"0.3.0-preview", "0.4.0-preview", "0.5.0-preview", "0.6.0-preview", SKILL_VERSION}
 )
 STATE_DIR_NAME = ".research-decision"
 LEGACY_STATE_DIR_NAME = ".research-exploration"
@@ -266,7 +266,7 @@ QUESTIONS_HEADER = (
     "Track the associated decision, whether the question blocks progress, the "
     "next information action, and the revisit condition.\n"
 )
-EXPERT_HEADER = (
+LEGACY_EXPERT_HEADER = (
     "# Expert Experience Ledger\n\n"
     "Schema version: 3\n\n"
     "Records are append-only search runs and source-grounded expert judgments. "
@@ -276,6 +276,12 @@ EXPERT_HEADER = (
     "recommendation, discriminating prediction, tradeoff, or failure signal. In "
     "`expertise_basis`, name that source-exposed basis and why it fits this decision; "
     "reputation, affiliation, citation count, or a merely related result is not enough.\n"
+)
+EXPERT_HEADER = LEGACY_EXPERT_HEADER.replace(
+    "Historical records may guide later queries but never replace current verification.",
+    "Follow-ups can reuse applicable inspected evidence. New formal decisions require "
+    "their own actual source-check/search runs; preserve the original inspection dates "
+    "and decision bindings.",
 )
 LEARNING_HEADER = (
     "# Learning Ledger\n\n"
@@ -1839,7 +1845,12 @@ def parse_open_questions(path: str | Path) -> list[dict[str, Any]]:
 def _parse_expert_experience_text(
     text: str,
 ) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
-    if not text.startswith(EXPERT_HEADER):
+    header = next(
+        (candidate for candidate in (EXPERT_HEADER, LEGACY_EXPERT_HEADER)
+         if text.startswith(candidate)),
+        None,
+    )
+    if header is None:
         raise CorruptStateError(
             "expert experience ledger has an unknown or damaged header"
         )
@@ -1852,7 +1863,7 @@ def _parse_expert_experience_text(
     search_runs: list[dict[str, Any]] = []
     judgments: list[dict[str, Any]] = []
     seen_ids: set[str] = set()
-    position = len(EXPERT_HEADER)
+    position = len(header)
     while position < len(text):
         match = block_pattern.match(text, position)
         if match is None:

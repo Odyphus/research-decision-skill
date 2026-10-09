@@ -2,7 +2,7 @@
 
 Schema version: 3
 
-Records are append-only search runs and source-grounded expert judgments. Historical records may guide later queries but never replace current verification.
+Records are append-only search runs and source-grounded expert judgments. Follow-ups can reuse applicable inspected evidence. New formal decisions require their own actual source-check/search runs; preserve the original inspection dates and decision bindings.
 
 Create an `expert_judgment` only when its exact `support_locators` expose at least one observable decision basis: decision criteria, design rationale, recommendation, discriminating prediction, tradeoff, or failure signal. In `expertise_basis`, name that source-exposed basis and why it fits this decision; reputation, affiliation, citation count, or a merely related result is not enough.
 

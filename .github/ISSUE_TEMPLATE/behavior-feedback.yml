@@ -1,0 +1,40 @@
+name: 使用反馈 / Behavior feedback
+description: 记录一次具体的科研决策交互问题
+title: "[Feedback] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        请提供足够复现问题的上下文；发布前去掉未公开研究数据、个人信息和私有路径。
+        不必提交完整对话，用合成材料复现也可以。
+  - type: input
+    id: environment
+    attributes:
+      label: Agent 宿主、模型与 Skill 版本
+      placeholder: "例如：Claude Code / 实际模型名称 / Skill commit 或版本"
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: 问题与相关前文
+      description: "已有结果、已做工作和现实约束中，哪些会影响判断？"
+    validations:
+      required: true
+  - type: textarea
+    id: observed
+    attributes:
+      label: 实际回答与具体问题
+      description: "贴出关键句，说明缺依据、丢上下文、难理解或不可执行的地方。"
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 更合适的行为
+      description: "可以只指出它应该保留的一条事实、追问的缺口或引用的依据。"
+  - type: textarea
+    id: capabilities
+    attributes:
+      label: 工具与失败情况
+      description: "能否联网、读参考文件和保存记录？有无工具错误？不确定可写未知。"

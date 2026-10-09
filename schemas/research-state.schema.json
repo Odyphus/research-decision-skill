@@ -14,7 +14,7 @@
   "properties": {
     "schema_version": {"const": 3},
     "state_revision": {"type": "integer", "minimum": 1},
-    "skill_version": {"enum": ["0.3.0-preview", "0.4.0-preview", "0.5.0-preview"]},
+    "skill_version": {"enum": ["0.3.0-preview", "0.4.0-preview", "0.5.0-preview", "0.6.0-preview", "0.7.0-preview"]},
     "project": {
       "type": "object", "additionalProperties": false,
       "required": ["id", "name"],

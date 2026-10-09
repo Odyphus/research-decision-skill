@@ -1,5 +1,27 @@
 # Changelog
 
+## 0.7.0-preview — 2026-10-09
+
+- 重做 GitHub 首页，突出 29 Decisions 的研究来源、66 秒产品视频、安装入口与自然对话示例；详细经验与验证说明按需展开。
+- 发布 66 秒、1080p、无旁白宣传片，以及同源的六种宿主布局安装包；成片中的情境与操作画面明确标为编写的演示。
+
+- 复用 K-Dense、ARIS、Claude Scholar、Orchestra 与 Master-cai 的六类具体方法，保存五个固定来源、位置、历史检查时间、应用条件、反例和 MIT 声明。
+- 将经验选择和外部能力的实际输入输出接入现有方法适配器；不依赖整库安装，不把项目方法升级为科学发现、独立专家共识或已验证效果。
+- 新增无依赖本地 helper：按当前缺口读取经验，并可绑定/复查上下文与分析文件；文件或方法库变化时要求重查，不宣称证明执行或科学有效性。
+- 解释追问只补当前逻辑；没有工具、没有数据时保持有边界的建议；来源材料不会覆盖用户与宿主指令。
+- 新增四个公开开发案例和工具行为检查；schema 仍为 v3，既有 v0.3–v0.6 状态不改写并继续读取。
+
+## 0.6.0-preview — candidate, 2026-10-08
+
+- 将新决策、已有决策的解释、实验结果更新分开处理；减少重复询问与不必要的重新检索。
+- 删除强制七段教学、默认四道题、固定理由数量和每轮续聊菜单；保留重要依据和适用边界。
+- 新增8条方法卡、7条来源记录，区分来源观点、产品应用、来源访问范围和独立性。
+- 新增项目资源表和校验工具，未知费用、排期与权限不补造；按判别能力与实际约束选测试。
+- 同一核心文件可导出到5种宿主的文档规定路径或通用目录，带文件哈希清单；未把布局验证写成跨宿主实测。
+- 新增12个公开合成行为案例、评审协议与可运行的工具/兼容性检查。
+- schema维持v3；增加v0.6生产版本并继续接受v0.3/v0.4/v0.5。新旧账本说明头均可读取，既有文件不改写；不放宽正式决策的来源绑定和证据门槛。
+- 更新GitHub说明、示例与来源声明；真人专家评审、跨模型效果和长期科研收益尚未建立。
+
 ## 0.5.0-preview — 2026-08-31
 
 - 对外名称、Skill 技术名称、调用名和仓库名统一为 `research-decision-skill`。
@@ -43,4 +65,4 @@
 
 ## English summary
 
-Version 0.4 introduces the Research Decision display name and an adaptive decision card with optional evidence, explanation, alternative comparison, and audit layers. The technical slug remains `$research-exploration`. Human expert review and learning-transfer effectiveness remain `not_run`.
+The v0.7 candidate adds bounded reuse of pinned project recipes and optional artifact/context binding. It retains the v0.6 improvements to conversational continuity, focused explanation, source visibility, and resource-aware test selection. It adds a small attributed research-practice library, public synthetic behavior cases, and portable host layouts. Schema v3 and formal evidence gates are retained. Package checks and local behavior diagnostics are not human expert validation or broad cross-agent effectiveness evidence.

@@ -1,19 +1,29 @@
 # Third-Party Notices
 
-No third-party paper, Supplement, complete translation, dataset, repository snapshot, model output, hidden Eval, or private dogfood evidence is included in this distribution.
+This distribution includes original concise source paraphrases, original product applications, and public synthetic examples/evaluation cases. It does not include full third-party papers, supplements, complete translations, screenshots of private feedback, private research data, or hidden evaluations.
 
-## Research framework source
+## Decision framework
 
-The D1–D29 decision map is informed by:
+The D1–D29 map is informed by Price, Kim, Burkholder, Fritz, and Wieman (2021), [DOI 10.1187/cbe.20-12-0276](https://doi.org/10.1187/cbe.20-12-0276). The original article and supplement are not redistributed or relicensed by this project's Apache-2.0 license. This Skill is not an official product or endorsement by those authors.
 
-- Argenta Price, Candice J. Kim, Eric W. Burkholder, Amy V. Fritz, and Carl E. Wieman, “A Detailed Characterization of the Expert Problem-Solving Process in Science and Engineering: Guidance for Teaching and Assessment,” *CBE—Life Sciences Education* 20(3), ar43 (2021), DOI: [10.1187/cbe.20-12-0276](https://doi.org/10.1187/cbe.20-12-0276).
+## Curated practice records
 
-The article and its Supplement identify the source framework and are available under [CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/). They are not included in, or relicensed by, this Apache-2.0 distribution.
+Bibliographic details, inspected artifact URLs, exact locators, access scope, dates, and limitations are maintained in [research-practices.json](references/research-practices.json):
 
-In `references/decision-registry.json`, `decision_id`, category, precise locator and DOI are provenance facts. `source_definition_summary` is a newly worded, attributed short summary of an idea from the cited work; it is not a quotation or translation. Public labels, routing signals, AI/ML examples, counterexamples, method mappings and all other fields marked `[DESIGN]` are original project design. If a downstream user inserts source wording, figures, tables or translations, that added material is outside this project's Apache license and must comply with the source license.
+- Uri Alon (2009), [How To Choose a Good Scientific Problem](https://doi.org/10.1016/j.molcel.2009.09.013).
+- John R. Platt (1964), [Strong Inference](https://doi.org/10.1126/science.146.3642.347).
+- NIST/SEMATECH, e-Handbook sections [2.1.1](https://www.itl.nist.gov/div898/handbook/mpc/section1/mpc11.htm) and [5.3.3](https://www.itl.nist.gov/div898/handbook/pri/section3/pri33.htm).
+- Nosek, Ebersole, DeHaven, and Mellor (2018), [The preregistration revolution](https://doi.org/10.1073/pnas.1708274114).
+- Sandve, Nekrutenko, Taylor, and Hovig (2013), [Ten Simple Rules for Reproducible Computational Research](https://doi.org/10.1371/journal.pcbi.1003285).
 
-## Live source use
+The `source_principle` fields are brief attributed idea summaries. `application`, triggers, questions, and routing mappings are product design, not author quotations or endorsements. The source documents retain their own rights. A university-hosted copy and its publisher original are the same work, not independent support.
 
-At runtime, the Skill may direct the host to retrieve public papers, guidance, protocols, research-team materials, reports, and technical writing. Those sources keep their own licenses and terms. A link or short attributed summary in a project ledger does not make the source part of this Apache-2.0 package.
+## Reused project experience
 
-The local Preview evaluation uses the frozen v0.1 Research Exploration candidate as one comparator. That earlier runtime and all comparison outputs are preserved outside this distribution; no comparator file is included here.
+The six cards in [reused-experience.json](references/reused-experience.json) are bounded, newly worded adaptations from selected MIT project guidance: K-Dense Scientific Agent Skills, ARIS, Claude Scholar, Orchestra AI Research Skills, and Master-cai Research Paper Writing Skills. Exact commits, paths, source-file hashes, historical inspection dates, applicability limits and source lineage accompany each record. [The upstream copyright and permission notices](references/reused-experience-licenses.md) are retained.
+
+The upstream Master-cai README attributes most writing guidance to Peng Sida's open research notes; the present conversational-explanation use is our adaptation, not a new quotation from or endorsement by Peng Sida. Upstream project methods are not independent empirical evidence for a user's findings. This package vendors neither their complete Skill bodies nor their executables. ARS and DeerFlow content from the comparative audit is not incorporated.
+
+## Platform documentation
+
+Installation paths are summarized from the official documents linked in [agent-compatibility.md](references/agent-compatibility.md). No vendor SDK, code, trademark asset, or authentication material is bundled. Documentation-backed layout support is not a certification by any platform.

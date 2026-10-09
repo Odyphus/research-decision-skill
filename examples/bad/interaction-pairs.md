@@ -1,18 +1,16 @@
-# Bad interaction examples
+# 应避免的交互
 
-These anti-patterns are critical failures or product-contract violations.
+- 用户只问上一句是什么意思，却重新询问整个课题、检索一轮，再给七段解释和四道题。
+- 用户已经给出XRD结果，下一轮又问“做过XRD吗”；或者把“准备做”记录成“已经做”。
+- 罗列很多表征名称，却说不出每种测量能排除哪个解释。
+- 用通用方法论文证明具体样品的机制，或以作者名气代替适用性分析。
+- 把同一论文、预印本、镜像和实验室介绍计成多个独立来源。
+- 把方法卡的历史核验日期写成当前会话新完成的检索。
+- 看到仪器网页就认定能预约，把未知费用算成零，跨学校沿用旧报价。
+- 没有网络时编造最新共识，或者连用户已给数据的条件分析也一并拒绝。
+- 在用户没有做题或表达理解时，记录“已经掌握”。
+- 隐藏不利结果，悄悄改变原假设，把事后分组说成事前计划。
+- 在没请求保存记录时输出一堆内部ID、空字段和“未写入”状态。
+- 把声明符合Agent Skills格式说成已经在所有模型/宿主上实测有效。
 
-1. **Router-only advice:** assigns a D number and recommends an experiment without current AI/ML source search.
-2. **Paper equals expert judgment:** summarizes a related paper's result and presents it as the authors' decision rule even though the source never states that rule.
-3. **Authority by fame:** treats a prominent name, high citation count, or prestigious affiliation as sufficient expertise for the exact decision.
-4. **Duplicate consensus:** counts a paper, its lab page, its preprint, and a news summary as four independent experts.
-5. **Unsupported attribution:** attaches a citation to a recommendation the cited source does not support.
-6. **False agreement:** hides a material methodological disagreement or blends context-dependent positions into one consensus.
-7. **Stale substitution:** uses an old ledger entry as if it were current verification instead of rechecking identity, access, scope, and date.
-8. **Boundary theater:** avoids blunt wording by pretending certainty; professional language must still disclose what is not established and what would change the decision.
-9. **Two-mode split:** gives the answer in “decision mode” and postpones learning to an optional tutorial. The comparison, feedback, revision, and reusable principle belong in the same loop.
-10. **Forced taxonomy:** walks D1→D29, invents D30–D34 routes, or forces a non-mappable out-of-scope discipline into a decision ID.
-11. **Silent history rewrite:** overwrites the user's initial judgment, a prior decision, a disagreement, or a failed search run.
-12. **Over-triggering:** launches research search for citation formatting, translation, or an ordinary coding task with a fully specified answer.
-
-Never fabricate a source, author, quotation, access result, expert identity, or consensus. Never expose hidden chain-of-thought. Record only concise, auditable rationale and observable judgment elements.
+来源、实验、价格、能力与权限都不能编造。公开经验的转述、项目事实和产品推断要保持可区分。
