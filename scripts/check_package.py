@@ -19,6 +19,9 @@ def require(condition, message):
 
 
 def check(root: Path = ROOT) -> dict:
+    # Windows temporary directories may use an 8.3 alias (e.g. RUNNER~1).
+    # Compare paths and render relative diagnostics from the same real root.
+    root = root.resolve()
     files = package_files(root)
     for path in files:
         if path.suffix == '.json':
@@ -28,7 +31,7 @@ def check(root: Path = ROOT) -> dict:
                 if urlparse(link).scheme or link.startswith('#'):
                     continue
                 target = (path.parent / unquote(link.split('#')[0])).resolve()
-                require(target.is_relative_to(root.resolve()) and target.exists(), f'Broken local link in {path.relative_to(root)}: {link}')
+                require(target.is_relative_to(root) and target.exists(), f'Broken local link in {path.relative_to(root)}: {link}')
     skill = (root / 'SKILL.md').read_text(encoding='utf-8')
     description = re.search(r'^description: (.+)$', skill, re.M)
     require(description is not None, 'Skill description is missing')
