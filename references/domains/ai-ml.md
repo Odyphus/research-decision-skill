@@ -22,6 +22,8 @@ Use current model, dataset, benchmark, and policy versions. Treat preprint/publi
 
 ## Common decisions and failure modes
 
+For an existing split, [audit the manifest](../../examples/good/held-out-batches.md) with the optional standard-library helper. Match the grouping key to the claim (a new batch, site or device). For later observations from the same devices, overlap may be intentional. A strict global time check tests the chosen timestamp only. Check label availability and preprocessing separately. Report affected observations and distinct groups with their denominators.
+
 Typical decisions concern what outcome matters, which split represents intended use, which alternative explanation survives, whether an effect is practically meaningful, and which result would reverse the claim. Common failures are leakage, cherry-picked baselines, repeated test tuning, hidden prompt or compute differences, correlated judges, benchmark saturation, and mistaking one dataset for a domain.
 
 ## Search templates

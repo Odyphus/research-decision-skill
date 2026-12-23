@@ -38,7 +38,8 @@ def package_files(root: Path = ROOT) -> list[Path]:
                 continue
             if path.is_symlink():
                 raise ValueError(f'Package cannot contain symlinks: {path.relative_to(root)}')
-            if path.is_file() and path.suffix in EXTENSIONS:
+            if path.is_file() and (path.suffix in EXTENSIONS or
+                                   path.relative_to(root).as_posix() == 'examples/good/split-demo.csv'):
                 paths.append(path)
     for path in paths:
         if path.is_symlink() or not path.resolve().is_relative_to(root):

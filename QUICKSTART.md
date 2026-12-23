@@ -19,6 +19,25 @@
 这些结果改变了哪部分判断？下一步还需要区分什么？
 ```
 
+## 接着上次的研究继续
+
+把新结果和打算解决的问题放在一起说。
+
+```text
+上次你建议按批次留出测试。现在我核对了拆分，测试日期都更晚，
+但有两个批次也出现在训练集。我要判断能否换批使用。
+保留还成立的结论，指出哪条证据变了，以及下一步先查什么。
+```
+
+[用八行数据复现这个问题](examples/good/held-out-batches.md)。如果已保存项目记录，下面的命令会检查六份文件，并把上次的选择、反对证据、待解问题和改判条件列在一起。它只读本地记录，不替你作决定。
+
+```sh
+python -X utf8 scripts/research_state.py resume <project-root>
+python -X utf8 scripts/research_state.py resume <project-root> --format json
+```
+
+在 Skill 目录运行，把 `<project-root>` 换成研究项目路径。没有保存记录时，直接贴上次的结论与这次的变化即可。要把已解决的问题移出待办或重新打开它，请看[状态操作](references/research-state.md#return-to-a-project)。
+
 ## 没听懂其中一句
 
 ```text

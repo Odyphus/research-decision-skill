@@ -144,7 +144,7 @@ class StateCompatibilityTests(unittest.TestCase):
                 self.assertEqual(len(judgments), 1)
 
     def test_old_producer_versions_remain_valid_without_rewriting(self):
-        for version in ('0.3.0-preview', '0.4.0-preview', '0.5.0-preview', '0.6.0-preview'):
+        for version in ('0.3.0-preview', '0.4.0-preview', '0.5.0-preview', '0.6.0-preview', '0.7.0-preview'):
             with self.subTest(version=version):
                 state = research_state.initial_state('fixture', 'Synthetic fixture')
                 state['skill_version'] = version
@@ -154,7 +154,7 @@ class StateCompatibilityTests(unittest.TestCase):
 
     def test_new_state_uses_candidate_version(self):
         state = research_state.initial_state('fixture', 'Synthetic fixture')
-        self.assertEqual(state['skill_version'], '0.7.0-preview')
+        self.assertEqual(state['skill_version'], '0.8.0-preview')
         self.assertEqual(state['schema_version'], 3)
         research_state.validate_state(state)
 

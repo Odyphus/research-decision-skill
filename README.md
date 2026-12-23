@@ -2,15 +2,21 @@
 
 ![Research Decision：科研没有标准答案，下一步该怎么走？以 29 Decisions 为线索，连接已有结果、专家经验与下一步判断。](https://raw.githubusercontent.com/Odyphus/research-decision-skill/main/docs/media/hero.jpg)
 
-**把下一步的判断讲清楚，也把判断的方法讲给你。**
+**实验做完了。下一个最值得花时间验证的问题是什么？**
 
 [开始使用](#开始使用) · [66 秒产品视频](#先看一段产品视频) · [29 Decisions 的来历](#为什么是-29-decisions) · [提问示例](QUICKSTART.md) · [English](PRODUCT_INTRO.md)
 
-**[v0.7.0-preview](https://github.com/Odyphus/research-decision-skill/releases/tag/v0.7.0-preview)** · [Apache-2.0](LICENSE) · Codex / Claude Code / Copilot / Cursor / Gemini CLI
+**[v0.8.0-preview](https://github.com/Odyphus/research-decision-skill/releases/tag/v0.8.0-preview)** · [Apache-2.0](LICENSE) · Codex / Claude Code / Copilot / Cursor / Gemini CLI
 
-实验失败了，是方法不对，还是假设有问题？出现反常结果，是测量误差，还是值得追下去的线索？做了几轮都没有进展，应该继续，还是换个方向？
+把做过的实验、已有结果和眼下的限制告诉 AI。Research Decision 会帮你比较可能的解释，找出一个能区分它们的测试，再说清楚看到什么结果就该换方向。
 
-Research Decision 是一个面向理工科研究的 AI Skill。你告诉 AI 正在研究什么、已经做过什么、现在拿不准什么，它会围绕当前的决定查找相关经验，对照已有证据和现实条件，解释下一步为什么值得做，以及什么新结果会让你改变判断。
+> **“质检模型准确率 99%，下周换一批零件，还能行吗？”**
+>
+> 先看这次测试留出了什么。随包的八行示例里，测试日期都在训练之后，可 4 条测试记录中有 3 条来自见过的批次。要判断能不能换批，得把没见过的批次单独留下来验证。
+
+[亲手跑这个例子](examples/good/held-out-batches.md) · [接着上次的研究继续](QUICKSTART.md#接着上次的研究继续) · [选安装包](INSTALL.md)
+
+上面是合成案例。99% 是提问中假定的分数，八行示例只用于核对拆分。
 
 ## 先看一段产品视频
 
@@ -55,7 +61,7 @@ Price、Carl Wieman 与合作者访谈了 **52 位科学家和工程师**，将�
 以 Codex 为例，在你的研究项目目录中运行：
 
 ```powershell
-git clone --branch v0.7.0-preview https://github.com/Odyphus/research-decision-skill.git .agents/skills/research-decision-skill
+git clone --branch v0.8.0-preview https://github.com/Odyphus/research-decision-skill.git .agents/skills/research-decision-skill
 ```
 
 | Agent | 完整 Skill 文件夹放置位置 |
@@ -66,7 +72,7 @@ git clone --branch v0.7.0-preview https://github.com/Odyphus/research-decision-s
 | Cursor | `.cursor/skills/research-decision-skill/` |
 | Gemini CLI | `.gemini/skills/research-decision-skill/` |
 
-也可以[下载对应宿主的安装包](https://github.com/Odyphus/research-decision-skill/releases/tag/v0.7.0-preview)，将其中完整文件夹放进项目。普通使用不需要 Python；可选的记录与校验工具需要 Python 3.10+。
+也可以[下载对应宿主的安装包](https://github.com/Odyphus/research-decision-skill/releases/tag/v0.8.0-preview)，将其中完整文件夹放进项目。普通使用不需要 Python；可选的记录与校验工具需要 Python 3.10+。
 
 这些路径已核对宿主文档；文件布局验证不等于各宿主都已完成行为实测。安装、升级与能力要求见 [INSTALL.md](INSTALL.md) 和[适配说明](references/agent-compatibility.md)。
 

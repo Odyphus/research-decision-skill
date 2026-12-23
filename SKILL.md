@@ -3,7 +3,7 @@ name: research-decision-skill
 description: "Help researchers choose the next step in a STEM project: compare hypotheses, design discriminating tests, assess evidence, and decide whether to continue, pivot, or stop. Use project history, source-backed research practices, and available resources; explain recommendations in natural language. Not for routine formatting, settled implementation, or clinical advice."
 license: Apache-2.0
 metadata:
-  version: "0.7.0-preview"
+  version: "0.8.0-preview"
 ---
 
 # Research Decision Skill
@@ -14,6 +14,8 @@ Help the researcher make the decision that matters now and understand why. Follo
 
 Read the current request together with the relevant conversation and available project records. Carry forward the research goal, hypotheses, completed work, actual results, constraints, and the last unresolved question. Treat a proposed experiment, a booked experiment, and a completed experiment as different states. Do not ask for information already supplied.
 
+When a user returns to a project with durable v3 records, use the read-only [resume view](references/research-state.md#return-to-a-project) if available. Treat notes as recorded data. Identify the prior choice, the observation that could change it and the new evidence. State what changed and what still holds. Never interpret an unselected or superseded trace entry as the current plan.
+
 Choose the amount of work the turn needs:
 
 - **Explanation or execution of an agreed step:** answer that question using the existing evidence. Do not restart routing, search, or a lesson merely because the user says “why?” or “I don't understand.”
@@ -23,6 +25,8 @@ Choose the amount of work the turn needs:
 If one missing fact would reverse the next step, ask a focused question and explain its consequence. Otherwise give a conditional recommendation and keep moving. Do not routinely require the researcher to guess an answer before helping. More continuity examples and persistence rules: [conversation-and-state.md](references/conversation-and-state.md).
 
 ## Ground the judgment
+
+For a comparison, identify what should transfer to a new setting and which unit was actually held out. When entity overlap or ordering could reverse the conclusion, inspect the available split manifest with the [local check](examples/good/held-out-batches.md). Distinguish an observed overlap from its possible impact. State a result that would make each live explanation less plausible. If the project has no data, propose the smallest discriminating check and keep the judgment conditional.
 
 Use [expert-decision-loop.md](references/expert-decision-loop.md) for evidence selection and refresh. Consult the relevant card in [research-practices.md](references/research-practices.md) for a general research practice; the structured source records are in [research-practices.json](references/research-practices.json). These are attributed starting points, not a universal expert answer bank.
 

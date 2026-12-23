@@ -11,7 +11,22 @@ Persistence is optional. Use `.research-decision/` in the current project when d
 
 Schema version 3 uses strict JSON-compatible YAML. Keep stable IDs for claims, hypotheses, experiments, evidence, searches, expert judgments, learning observations, questions, routes, and decisions. `state_revision` starts at 1 and increases by exactly one for each safe state mutation.
 
-The v0.7 writer accepts both the exact legacy Expert Experience Ledger header and the revised header. Existing headers and producer versions are not rewritten. New state uses the revised wording; unknown or damaged headers still fail validation.
+The v0.8 writer accepts both the exact legacy Expert Experience Ledger header and the revised header. Existing headers and producer versions are not rewritten. New state uses the revised wording; unknown or damaged headers still fail validation.
+
+## Return to a project
+
+Run `python -X utf8 scripts/research_state.py resume <project-root>` from the Skill directory. Add `--format json` for machine-readable fields. The default Chinese Markdown view shortens long notes and preserves their recorded context. Both outputs read the same validated v3 records. The reader checks the file digests before and after parsing. A changing workspace or broken link blocks the view. Use `validate` for legacy stores.
+
+The current route selects a decision. A later append may describe a different question. If the selected record has been superseded, review the history before committing a route. A note, source check or proposed action remains historical until confirmed against the new result. Open and blocked project questions are shown first by their blocking flag. An item for a different decision may be unrelated to the current action.
+
+Once the researcher has established that a question is resolved, the optional writer can change only its status. First run `validate` and read the two exact values under `files`. Substitute the paths, ID and digests before running the commands.
+
+```text
+python -X utf8 scripts/research_state.py validate <project-root>
+python -X utf8 scripts/research_state.py set-question-status <project-root> --question-id Q-001 --status answered --expected-questions-sha256 <open-questions.md digest> --expected-state-sha256 <research-state.yaml digest>
+```
+
+Use `answered` or `closed` to remove a question from the pending list. Use `open` or `blocked` to restore it. The question text, ID, decision link and blocking flag remain intact. Repeating the current status leaves the revision unchanged. Record the actual finding in the evidence and decision history as applicable. A question status alone does not supply evidence or commit a decision.
 
 ## Domain
 
@@ -27,7 +42,7 @@ Required optimistic fingerprints:
 
 - `append-decision`: Decision Trace;
 - `append-evidence`: Evidence Ledger and state;
-- `append-question`: Open Questions and state;
+- `append-question` and `set-question-status` use Open Questions and state.
 - `append-search-run`: Expert Experience Ledger and state;
 - `append-expert-judgment`: Expert Experience Ledger and state;
 - `append-learning-record`: Learning Ledger and state;

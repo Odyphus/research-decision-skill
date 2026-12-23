@@ -1,6 +1,6 @@
 # 安装与升级
 
-当前发布版是 `v0.7.0-preview`。技术名称为 `research-decision-skill`。从[版本页面](https://github.com/Odyphus/research-decision-skill/releases/tag/v0.7.0-preview)下载对应宿主的 ZIP，或检出对应标签；复制整个 Skill 目录，保留 `references/`、`schemas/`、`templates/` 和 `scripts/`。
+当前发布版是 `v0.8.0-preview`。技术名称为 `research-decision-skill`。从[版本页面](https://github.com/Odyphus/research-decision-skill/releases/tag/v0.8.0-preview)下载对应宿主的 ZIP，或检出对应标签；复制整个 Skill 目录，保留 `references/`、`schemas/`、`templates/` 和 `scripts/`。
 
 ## 按宿主安装
 
@@ -9,10 +9,10 @@
 以 Codex 项目级安装为例，在目标研究项目中运行：
 
 ```powershell
-git clone --branch v0.7.0-preview https://github.com/Odyphus/research-decision-skill.git .agents/skills/research-decision-skill
+git clone --branch v0.8.0-preview https://github.com/Odyphus/research-decision-skill.git .agents/skills/research-decision-skill
 ```
 
-该命令固定到本次发布版本。需要跟进开发分支时可省略 `--branch v0.7.0-preview`。ZIP 安装时，将其中完整的 `research-decision-skill` 文件夹放到相应位置；各宿主包里的 `START-HERE.md` 提供说明。
+该命令固定到本次发布版本。需要跟进开发分支时可省略 `--branch v0.8.0-preview`。ZIP 安装时，将其中完整的 `research-decision-skill` 文件夹放到相应位置；各宿主包里的 `START-HERE.md` 提供说明。
 
 Claude Code 使用 `.claude/skills/`；Copilot 使用 `.github/skills/`；Cursor 使用 `.cursor/skills/`；Gemini CLI 使用 `.gemini/skills/`。宿主本身必须支持 Agent Skills，并具备读取所用参考文件的能力。不要据模型名称推断安装路径。
 
@@ -42,6 +42,6 @@ python scripts/build_portable.py --target claude-code --output ../research-decis
 
 ## 升级与卸载
 
-保留旧 Skill 副本，换入完整的新版本后检查发现与调用。避免让旧名 `research-exploration` 和新名重复触发。v0.7 写入 schema v3，并继续接受 v0.3/v0.4/v0.5/v0.6 的同结构状态，不改写其生产版本。
+保留旧 Skill 副本，换入完整的新版本后检查发现与调用。避免让旧名 `research-exploration` 和新名重复触发。v0.8 写入 schema v3，并继续接受 v0.3/v0.4/v0.5/v0.6/v0.7 的同结构状态，不改写其生产版本。
 
 项目只存在 `.research-exploration/` 时继续原地使用；两个状态目录并存时停止写入。schema v1/v2 只读，不自动迁移。卸载 Skill 不会自动删除研究项目记录。

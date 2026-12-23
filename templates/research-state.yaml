@@ -1,7 +1,7 @@
 {
   "schema_version": 3,
   "state_revision": 1,
-  "skill_version": "0.7.0-preview",
+  "skill_version": "0.8.0-preview",
   "project": {
     "id": "replace-with-project-id",
     "name": "Replace with project name"

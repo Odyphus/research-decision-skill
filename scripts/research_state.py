@@ -23,9 +23,9 @@ from typing import Any, Iterable, Iterator, Mapping, Sequence
 
 
 SCHEMA_VERSION = 3
-SKILL_VERSION = "0.7.0-preview"
+SKILL_VERSION = "0.8.0-preview"
 SUPPORTED_SKILL_VERSIONS = frozenset(
-    {"0.3.0-preview", "0.4.0-preview", "0.5.0-preview", "0.6.0-preview", SKILL_VERSION}
+    {"0.3.0-preview", "0.4.0-preview", "0.5.0-preview", "0.6.0-preview", "0.7.0-preview", SKILL_VERSION}
 )
 STATE_DIR_NAME = ".research-decision"
 LEGACY_STATE_DIR_NAME = ".research-exploration"
@@ -517,7 +517,7 @@ def validate_domain(value: Any, context: str = "domain") -> dict[str, Any]:
     if name not in ALL_DOMAINS:
         raise ValidationError(f"{context}.name is invalid")
     status = value["support_status"]
-    if status not in DOMAIN_SUPPORT_STATUSES:
+    if not isinstance(status, str) or status not in DOMAIN_SUPPORT_STATUSES:
         raise ValidationError(f"{context}.support_status is invalid")
     expected = (
         "public_source_decision_support_preview"
@@ -573,7 +573,7 @@ def validate_search_run(record: Any, context: str = "search run") -> dict[str, A
         )
     if not record["queries"]:
         raise ValidationError(f"{context}.queries must contain at least one query")
-    if record["coverage"] not in {"sufficient", "partial", "insufficient", "blocked"}:
+    if not isinstance(record["coverage"], str) or record["coverage"] not in {"sufficient", "partial", "insufficient", "blocked"}:
         raise ValidationError(f"{context}.coverage is invalid")
     if record["coverage"] in {"sufficient", "partial"} and not record["source_evidence_ids"]:
         raise ValidationError(
@@ -601,7 +601,7 @@ def validate_search_run(record: Any, context: str = "search run") -> dict[str, A
         raise ValidationError(
             f"{context}.single_authority_exception.applied must be a boolean"
         )
-    if authority_exception["authority_kind"] not in {
+    if not isinstance(authority_exception["authority_kind"], str) or authority_exception["authority_kind"] not in {
         "none",
         "official_standard",
         "regulatory_guidance",
@@ -705,7 +705,7 @@ def validate_expert_judgment(
         _require_string_list(
             record[key], f"{context}.{key}", nonempty_items=True
         )
-    if record["disagreement_status"] not in {
+    if not isinstance(record["disagreement_status"], str) or record["disagreement_status"] not in {
         "no_material_disagreement_found",
         "material_disagreement",
         "uncertain",
@@ -730,9 +730,9 @@ def validate_learning_record(
             raise ValidationError(f"{context}.{key} contains unsupported characters")
     _validate_decision_id(record["decision_id"], f"{context}.decision_id")
     validate_domain(record["domain"], f"{context}.domain")
-    if record["scaffolding_level"] not in SCAFFOLDING_LEVELS:
+    if not isinstance(record["scaffolding_level"], str) or record["scaffolding_level"] not in SCAFFOLDING_LEVELS:
         raise ValidationError(f"{context}.scaffolding_level is invalid")
-    if record["next_scaffolding_level"] not in SCAFFOLDING_LEVELS:
+    if not isinstance(record["next_scaffolding_level"], str) or record["next_scaffolding_level"] not in SCAFFOLDING_LEVELS:
         raise ValidationError(f"{context}.next_scaffolding_level is invalid")
     _require_string_list(
         record["activation_reasons"],
@@ -743,9 +743,9 @@ def validate_learning_record(
         raise ValidationError(f"{context}.activation_reasons must not be empty")
     for key in ("demonstrated_cues", "observed_gaps", "misconceptions"):
         _require_string_list(record[key], f"{context}.{key}", nonempty_items=True)
-    if record["understanding_status"] not in UNDERSTANDING_STATUSES:
+    if not isinstance(record["understanding_status"], str) or record["understanding_status"] not in UNDERSTANDING_STATUSES:
         raise ValidationError(f"{context}.understanding_status is invalid")
-    if record["transfer_status"] not in TRANSFER_STATUSES:
+    if not isinstance(record["transfer_status"], str) or record["transfer_status"] not in TRANSFER_STATUSES:
         raise ValidationError(f"{context}.transfer_status is invalid")
     current_rank = SCAFFOLDING_LEVELS.index(record["scaffolding_level"])
     next_rank = SCAFFOLDING_LEVELS.index(record["next_scaffolding_level"])
@@ -779,7 +779,7 @@ def validate_learning_collection(
 ) -> None:
     seen: set[str] = set()
     for index, raw in enumerate(records):
-        record = validate_learning_record(dict(raw), f"{context}[{index}]")
+        record = validate_learning_record(raw, f"{context}[{index}]")
         record_id = record["learning_record_id"]
         if record_id in seen:
             raise DuplicateRecordError(f"duplicate learning_record_id: {record_id}")
@@ -799,7 +799,7 @@ def validate_expert_experience_collection(
     run_ids: set[str] = set()
     runs_by_id: dict[str, Mapping[str, Any]] = {}
     for index, raw in enumerate(search_runs):
-        run = validate_search_run(dict(raw), f"{context}.search_runs[{index}]")
+        run = validate_search_run(raw, f"{context}.search_runs[{index}]")
         run_id = run["search_run_id"]
         if run_id in run_ids:
             raise DuplicateRecordError(f"duplicate search_run_id: {run_id}")
@@ -827,7 +827,7 @@ def validate_expert_experience_collection(
     judgment_ids: set[str] = set()
     for index, raw in enumerate(judgments):
         judgment = validate_expert_judgment(
-            dict(raw), f"{context}.expert_judgments[{index}]"
+            raw, f"{context}.expert_judgments[{index}]"
         )
         judgment_id = judgment["expert_judgment_id"]
         if judgment_id in judgment_ids:
@@ -920,7 +920,7 @@ def validate_evidence_record(record: Any, context: str = "evidence record") -> d
         f"{context}.source_identity.publication_date",
         nonempty=True,
     )
-    if source_identity["source_type"] not in {
+    if not isinstance(source_identity["source_type"], str) or source_identity["source_type"] not in {
         "peer_reviewed_paper",
         "official_standard",
         "regulatory_guidance",
@@ -930,7 +930,7 @@ def validate_evidence_record(record: Any, context: str = "evidence record") -> d
         "other",
     }:
         raise ValidationError(f"{context}.source_identity.source_type is invalid")
-    if record["relationship"] not in {
+    if not isinstance(record["relationship"], str) or record["relationship"] not in {
         "canonical",
         "version_of",
         "mirror_of",
@@ -957,7 +957,7 @@ def validate_evidence_record(record: Any, context: str = "evidence record") -> d
             f"{context}.independence_basis keys must exactly equal claim_ids"
         )
     for claim_id in sorted(claim_ids):
-        if independence_status[claim_id] not in {
+        if not isinstance(independence_status[claim_id], str) or independence_status[claim_id] not in {
             "independent",
             "not_independent",
             "partially_independent",
@@ -973,18 +973,18 @@ def validate_evidence_record(record: Any, context: str = "evidence record") -> d
             nonempty=True,
         )
     _require_string(record["location"], f"{context}.location", nonempty=True)
-    if record["relation"] not in {"support", "oppose", "mixed", "context", "unknown"}:
+    if not isinstance(record["relation"], str) or record["relation"] not in {"support", "oppose", "mixed", "context", "unknown"}:
         raise ValidationError(f"{context}.relation is invalid")
-    if record["access_status"] not in {"available", "blocked", "unknown"}:
+    if not isinstance(record["access_status"], str) or record["access_status"] not in {"available", "blocked", "unknown"}:
         raise ValidationError(f"{context}.access_status is invalid")
-    if record["verification_status"] not in {
+    if not isinstance(record["verification_status"], str) or record["verification_status"] not in {
         "verified",
         "alternate_verified",
         "blocked",
         "unknown",
     }:
         raise ValidationError(f"{context}.verification_status is invalid")
-    if record["license_status"] not in {
+    if not isinstance(record["license_status"], str) or record["license_status"] not in {
         "verified_open",
         "verified_restricted",
         "unknown",
@@ -1011,7 +1011,7 @@ def validate_evidence_collection(
     usage_owners: dict[str, str] = {}
     alias_owners: dict[str, str] = {}
     for index, raw_record in enumerate(records):
-        record = validate_evidence_record(dict(raw_record), f"{context}[{index}]")
+        record = validate_evidence_record(raw_record, f"{context}[{index}]")
         evidence_id = record["evidence_id"]
         if evidence_id in evidence_ids:
             raise ValidationError(f"{context} contains duplicate evidence_id {evidence_id}")
@@ -1091,7 +1091,7 @@ def validate_open_question(record: Any, context: str = "open question") -> dict[
         f"{context}.next_information_action",
     )
     _require_string(record["revisit_condition"], f"{context}.revisit_condition")
-    if record["status"] not in {"open", "answered", "blocked", "closed"}:
+    if not isinstance(record["status"], str) or record["status"] not in {"open", "answered", "blocked", "closed"}:
         raise ValidationError(f"{context}.status is invalid")
     return record
 
@@ -1130,10 +1130,10 @@ def validate_router_output(
         if unknown:
             raise ValidationError(f"{context}.evidence_used references unknown IDs: {unknown}")
     _require_string_list(route["unknowns"], f"{context}.unknowns", nonempty_items=True)
-    if route["confidence"] not in CONFIDENCE_LEVELS:
+    if not isinstance(route["confidence"], str) or route["confidence"] not in CONFIDENCE_LEVELS:
         raise ValidationError(f"{context}.confidence is invalid")
     method = route["next_method_module"]
-    if method is not None and method not in METHOD_MODULES:
+    if method is not None and (not isinstance(method, str) or method not in METHOD_MODULES):
         raise ValidationError(f"{context}.next_method_module is invalid")
     if primary is None:
         if secondary:
@@ -1165,7 +1165,7 @@ def validate_state(state: Any) -> dict[str, Any]:
         or state["state_revision"] < 1
     ):
         raise ValidationError("state_revision must be an integer greater than or equal to 1")
-    if state["skill_version"] not in SUPPORTED_SKILL_VERSIONS:
+    if not isinstance(state["skill_version"], str) or state["skill_version"] not in SUPPORTED_SKILL_VERSIONS:
         raise ValidationError(
             "skill_version must be one of "
             + ", ".join(sorted(SUPPORTED_SKILL_VERSIONS))
@@ -1204,7 +1204,7 @@ def validate_state(state: Any) -> dict[str, Any]:
         "ethics_review": {"unknown", "not_required", "required", "approved", "blocked"},
     }
     for key, allowed in permission_enums.items():
-        if permissions[key] not in allowed:
+        if not isinstance(permissions[key], str) or permissions[key] not in allowed:
             raise ValidationError(f"permissions.{key} is invalid")
 
     tracked_ids: dict[str, set[str]] = {}
@@ -1221,7 +1221,7 @@ def validate_state(state: Any) -> dict[str, Any]:
             item_id = _require_string(item["id"], f"{context}.id", nonempty=True)
             ids.append(item_id)
             _require_string(item["summary"], f"{context}.summary", nonempty=True)
-            if item["status"] not in {
+            if not isinstance(item["status"], str) or item["status"] not in {
                 "open",
                 "active",
                 "supported",
@@ -1362,7 +1362,7 @@ def validate_decision_record(record: Any, context: str = "decision record") -> d
         raise ValidationError(f"{context}.decision_record_id contains unsupported characters")
     _validate_decision_id(record["decision_id"], f"{context}.decision_id")
     _require_string(record["decision_label"], f"{context}.decision_label", nonempty=True)
-    if record["status"] not in DECISION_STATUSES:
+    if not isinstance(record["status"], str) or record["status"] not in DECISION_STATUSES:
         raise ValidationError(f"{context}.status is invalid")
     _require_string(record["research_context"], f"{context}.research_context")
     _require_string(record["question"], f"{context}.question", nonempty=True)
@@ -1382,7 +1382,7 @@ def validate_decision_record(record: Any, context: str = "decision record") -> d
             nonempty_items=key != "constraints",
         )
     _require_string(record["uncertainty"], f"{context}.uncertainty")
-    if record["confidence"] not in CONFIDENCE_LEVELS:
+    if not isinstance(record["confidence"], str) or record["confidence"] not in CONFIDENCE_LEVELS:
         raise ValidationError(f"{context}.confidence is invalid")
     _require_string(record["rationale"], f"{context}.rationale", nonempty=True)
     _require_string(
@@ -1424,7 +1424,7 @@ def validate_decision_record(record: Any, context: str = "decision record") -> d
         user_initial["reasoning_summary"],
         f"{context}.user_initial_judgment.reasoning_summary",
     )
-    if user_initial["elicitation_status"] not in {"provided", "scaffolded", "deferred_by_user"}:
+    if not isinstance(user_initial["elicitation_status"], str) or user_initial["elicitation_status"] not in {"provided", "scaffolded", "deferred_by_user"}:
         raise ValidationError(
             f"{context}.user_initial_judgment.elicitation_status is invalid"
         )
@@ -1469,7 +1469,7 @@ def validate_decision_record(record: Any, context: str = "decision record") -> d
         revised["reasoning_summary"],
         f"{context}.user_revised_decision.reasoning_summary",
     )
-    if revised["revision_status"] not in {"revised", "confirmed", "pending"}:
+    if not isinstance(revised["revision_status"], str) or revised["revision_status"] not in {"revised", "confirmed", "pending"}:
         raise ValidationError(
             f"{context}.user_revised_decision.revision_status is invalid"
         )
@@ -1486,7 +1486,7 @@ def validate_decision_record(record: Any, context: str = "decision record") -> d
         ("action_status", "applicability_conditions", "conditions_that_change_decision"),
         f"{context}.decision_support",
     )
-    if support["action_status"] not in ACTION_STATUSES:
+    if not isinstance(support["action_status"], str) or support["action_status"] not in ACTION_STATUSES:
         raise ValidationError(f"{context}.decision_support.action_status is invalid")
     for key in ("applicability_conditions", "conditions_that_change_decision"):
         _require_string_list(
@@ -1512,7 +1512,7 @@ def validate_decision_record(record: Any, context: str = "decision record") -> d
         ),
         f"{context}.explanation_support",
     )
-    if explanation["scaffolding_level"] not in SCAFFOLDING_LEVELS:
+    if not isinstance(explanation["scaffolding_level"], str) or explanation["scaffolding_level"] not in SCAFFOLDING_LEVELS:
         raise ValidationError(
             f"{context}.explanation_support.scaffolding_level is invalid"
         )
@@ -1522,11 +1522,11 @@ def validate_decision_record(record: Any, context: str = "decision record") -> d
             f"{context}.explanation_support.{key}",
             nonempty_items=True,
         )
-    if explanation["understanding_status"] not in UNDERSTANDING_STATUSES:
+    if not isinstance(explanation["understanding_status"], str) or explanation["understanding_status"] not in UNDERSTANDING_STATUSES:
         raise ValidationError(
             f"{context}.explanation_support.understanding_status is invalid"
         )
-    if explanation["transfer_status"] not in TRANSFER_STATUSES:
+    if not isinstance(explanation["transfer_status"], str) or explanation["transfer_status"] not in TRANSFER_STATUSES:
         raise ValidationError(
             f"{context}.explanation_support.transfer_status is invalid"
         )
@@ -1569,7 +1569,7 @@ def validate_legacy_decision_record_v1(
     if not SAFE_ID_RE.fullmatch(record_id):
         raise ValidationError(f"{context}.decision_record_id contains unsupported characters")
     _validate_decision_id(record["decision_id"], f"{context}.decision_id")
-    if record["status"] not in DECISION_STATUSES:
+    if not isinstance(record["status"], str) or record["status"] not in DECISION_STATUSES:
         raise ValidationError(f"{context}.status is invalid")
     for key in ("decision_label", "question", "rationale"):
         _require_string(record[key], f"{context}.{key}", nonempty=True)
@@ -1582,7 +1582,7 @@ def validate_legacy_decision_record_v1(
         "source_refs",
     ):
         _require_string_list(record[key], f"{context}.{key}")
-    if record["confidence"] not in CONFIDENCE_LEVELS:
+    if not isinstance(record["confidence"], str) or record["confidence"] not in CONFIDENCE_LEVELS:
         raise ValidationError(f"{context}.confidence is invalid")
     if record["supersedes"] is not None:
         _require_string(record["supersedes"], f"{context}.supersedes", nonempty=True)
@@ -1666,7 +1666,7 @@ def load_state_read_only(path: str | Path) -> tuple[dict[str, Any], bool]:
     state_path = Path(path)
     text = _read_utf8(state_path)
     value = strict_json_loads(text, context=str(state_path))
-    if isinstance(value, dict) and value.get("schema_version") in {1, 2}:
+    if isinstance(value, dict) and value.get("schema_version") in (1, 2):
         legacy_state, _ = _load_v2_compat_module().load_state_read_only(state_path)
         return legacy_state, True
     return validate_state(value), False
@@ -1779,6 +1779,7 @@ def _parse_fenced_record_text(
     validator: Any,
     record_kind: str,
 ) -> list[dict[str, Any]]:
+    text = text.replace("\r\n", "\n")
     if not text.startswith(header):
         raise CorruptStateError(f"{record_kind} file has an unknown or damaged header")
     fence = re.escape(chr(96) * 3)
@@ -1812,7 +1813,9 @@ def _parse_fenced_record_text(
 
 def _read_utf8(path: Path) -> str:
     try:
-        with open(_native_fs_path(path), "r", encoding="utf-8") as handle:
+        # Hash and rollback use the original bytes. Only the Markdown parsers
+        # normalize CRLF; universal newlines here would break Windows writes.
+        with open(_native_fs_path(path), "r", encoding="utf-8", newline="") as handle:
             return handle.read()
     except UnicodeDecodeError as exc:
         raise CorruptStateError(f"{path} is not valid UTF-8") from exc
@@ -1845,6 +1848,7 @@ def parse_open_questions(path: str | Path) -> list[dict[str, Any]]:
 def _parse_expert_experience_text(
     text: str,
 ) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+    text = text.replace("\r\n", "\n")
     header = next(
         (candidate for candidate in (EXPERT_HEADER, LEGACY_EXPERT_HEADER)
          if text.startswith(candidate)),
@@ -1982,6 +1986,12 @@ def _load_support_records(
     return ledger_records, question_records, search_runs, judgments, learning_records
 
 
+def _match_newlines(original: str, updated: str) -> str:
+    if "\r\n" in original and "\n" not in original.replace("\r\n", ""):
+        return updated.replace("\r\n", "\n").replace("\n", "\r\n")
+    return updated
+
+
 def _commit_two_files_with_rollback(
     first_path: Path,
     first_old_text: str,
@@ -1994,13 +2004,13 @@ def _commit_two_files_with_rollback(
     second_old_digest = sha256_bytes(second_old_text.encode("utf-8"))
     first_new_digest = atomic_write_text(
         first_path,
-        first_new_text,
+        _match_newlines(first_old_text, first_new_text),
         expected_digest=first_old_digest,
     )
     try:
         second_new_digest = atomic_write_text(
             second_path,
-            second_new_text,
+            _match_newlines(second_old_text, second_new_text),
             expected_digest=second_old_digest,
         )
     except Exception as original_exc:
@@ -2041,7 +2051,7 @@ def init_workspace(
     learning_path = state_dir / LEARNING_FILE_NAME
     if _path_is_file(state_path):
         raw_state = strict_json_loads(_read_utf8(state_path), context=str(state_path))
-        if isinstance(raw_state, dict) and raw_state.get("schema_version") in {1, 2}:
+        if isinstance(raw_state, dict) and raw_state.get("schema_version") in (1, 2):
             _load_v2_compat_module().validate_workspace(root)
             raise UnsupportedSchemaError(
                 f"schema_version {raw_state['schema_version']} is recognized read-only; "
@@ -2298,7 +2308,7 @@ def update_state(
             raise ValidationError("replacement updated_at precedes the current updated_at")
         new_digest = atomic_write_text(
             state_path,
-            canonical_json(candidate),
+            _match_newlines(current_text, canonical_json(candidate)),
             expected_digest=current_digest,
         )
     return {
@@ -2413,6 +2423,31 @@ def append_question(
     timestamp: str | None = None,
     lock_timeout: float = 5.0,
 ) -> dict[str, Any]:
+    return _write_question(
+        project_root, record=record, expected_questions_sha256=expected_questions_sha256,
+        expected_state_sha256=expected_state_sha256, timestamp=timestamp, lock_timeout=lock_timeout,
+    )
+
+
+def set_question_status(
+    project_root: str | Path, question_id: str, status: str, *,
+    expected_questions_sha256: str, expected_state_sha256: str,
+    timestamp: str | None = None, lock_timeout: float = 5.0,
+) -> dict[str, Any]:
+    """Change the status of one existing question, preserving its identity and blocking flag."""
+    return _write_question(
+        project_root, question_id=question_id, status=status,
+        expected_questions_sha256=expected_questions_sha256,
+        expected_state_sha256=expected_state_sha256, timestamp=timestamp, lock_timeout=lock_timeout,
+    )
+
+
+def _write_question(
+    project_root: str | Path, *, expected_questions_sha256: str | None,
+    expected_state_sha256: str | None, timestamp: str | None, lock_timeout: float,
+    record: Mapping[str, Any] | None = None, question_id: str | None = None,
+    status: str | None = None,
+) -> dict[str, Any]:
     expected_questions_sha256 = _require_expected_sha256(
         expected_questions_sha256,
         "expected_questions_sha256",
@@ -2421,7 +2456,6 @@ def append_question(
         expected_state_sha256,
         "expected_state_sha256",
     )
-    validated = validate_open_question(dict(record))
     state_dir = _resolve_state_dir(project_root)
     state_path = state_dir / STATE_FILE_NAME
     ledger_path = state_dir / EVIDENCE_FILE_NAME
@@ -2469,19 +2503,43 @@ def append_question(
             evidence_ids={item["evidence_id"] for item in ledger_records},
         )
         _validate_route_trace_links(current_state, trace_records)
-        if validated["question_id"] in {item["question_id"] for item in question_records}:
-            raise DuplicateRecordError(f"duplicate question_id: {validated['question_id']}")
-
+        by_id = {item["question_id"]: item for item in question_records}
         next_state = strict_json_loads(canonical_json(current_state), context="state copy")
-        next_state["open_questions"].append(validated["question_id"])
+        if record is not None:
+            validated = validate_open_question(dict(record))
+            question_id = validated["question_id"]
+            if question_id in by_id:
+                raise DuplicateRecordError(f"duplicate question_id: {question_id}")
+            next_state["open_questions"].append(question_id)
+            next_questions_text = current_questions_text + _render_fenced_record(
+                validated, id_field="question_id", validator=validate_open_question,
+            )
+        else:
+            if question_id not in by_id:
+                raise ValidationError(f"unknown question_id: {question_id}")
+            question = by_id[question_id]
+            validated = validate_open_question({**question, "status": status})
+            if question["status"] == status:
+                return {
+                    "status": "pass", "mode": "unchanged", "question_id": question_id,
+                    "question_status": status, "state_revision": current_state["state_revision"],
+                    "questions_sha256": questions_digest, "state_sha256": state_digest,
+                }
+            # Only replace this validated JSON block. Other entries may have
+            # custom formatting or be from an earlier producer.
+            fence = chr(96) * 3
+            match = re.search(
+                rf"^## {re.escape(question_id)}\r?\n\r?\n{fence}json\r?\n(?P<body>.*?)\r?\n{fence}\r?\n",
+                current_questions_text, re.MULTILINE | re.DOTALL,
+            )
+            if match is None:
+                raise CorruptStateError("cannot locate the question in its ledger")
+            start, end = match.span("body")
+            next_questions_text = (current_questions_text[:start] + canonical_json(validated).rstrip()
+                                   + current_questions_text[end:])
         next_state["state_revision"] += 1
         next_state["updated_at"] = timestamp or utc_now()
         validate_state(next_state)
-        next_questions_text = current_questions_text + _render_fenced_record(
-            validated,
-            id_field="question_id",
-            validator=validate_open_question,
-        )
         questions_new_digest, state_new_digest = _commit_two_files_with_rollback(
             questions_path,
             current_questions_text,
@@ -2494,6 +2552,7 @@ def append_question(
         "status": "pass",
         "mode": "write",
         "question_id": validated["question_id"],
+        "question_status": validated["status"],
         "state_revision": next_state["state_revision"],
         "questions_sha256": questions_new_digest,
         "state_sha256": state_new_digest,
@@ -2836,6 +2895,7 @@ def parse_decision_trace_text(
     *,
     evidence_ids: set[str] | None = None,
 ) -> list[dict[str, Any]]:
+    text = text.replace("\r\n", "\n")
     if not text.startswith(TRACE_HEADER):
         raise CorruptStateError("decision trace has an unknown or damaged header")
     fence = re.escape(chr(96) * 3)
@@ -2884,14 +2944,7 @@ def parse_decision_trace(
     *,
     evidence_ids: set[str] | None = None,
 ) -> list[dict[str, Any]]:
-    trace_path = Path(path)
-    try:
-        text = trace_path.read_text(encoding="utf-8")
-    except UnicodeDecodeError as exc:
-        raise CorruptStateError(f"{trace_path} is not valid UTF-8") from exc
-    except OSError as exc:
-        raise ReadOnlyStateError(f"cannot read {trace_path}: {exc}") from exc
-    return parse_decision_trace_text(text, evidence_ids=evidence_ids)
+    return parse_decision_trace_text(_read_utf8(Path(path)), evidence_ids=evidence_ids)
 
 
 def _parse_legacy_decision_trace_text(
@@ -2899,6 +2952,7 @@ def _parse_legacy_decision_trace_text(
     *,
     evidence_ids: set[str],
 ) -> list[dict[str, Any]]:
+    text = text.replace("\r\n", "\n")
     if not text.startswith(LEGACY_TRACE_HEADER):
         raise CorruptStateError("legacy decision trace has an unknown or damaged header")
     fence = re.escape(chr(96) * 3)
@@ -3012,12 +3066,7 @@ def append_decision(
         )
         _validate_decision_learning_links(validated, learning_records)
         evidence_ids = {item["evidence_id"] for item in state["evidence_index"]}
-        try:
-            current_text = trace_path.read_text(encoding="utf-8")
-        except UnicodeDecodeError as exc:
-            raise CorruptStateError(f"{trace_path} is not valid UTF-8") from exc
-        except OSError as exc:
-            raise ReadOnlyStateError(f"cannot read {trace_path}: {exc}") from exc
+        current_text = _read_utf8(trace_path)
         current_digest = sha256_bytes(current_text.encode("utf-8"))
         if current_digest != expected_trace_sha256:
             raise ConcurrentModificationError(
@@ -3041,7 +3090,7 @@ def append_decision(
         updated_text = current_text + render_decision_record(validated)
         new_digest = atomic_write_text(
             trace_path,
-            updated_text,
+            _match_newlines(current_text, updated_text),
             expected_digest=current_digest,
         )
     return {
@@ -3438,7 +3487,10 @@ def commit_route(
 commit_decision_cycle = commit_route
 
 
-def validate_workspace(project_root: str | Path) -> dict[str, Any]:
+def _inspect_workspace(
+    project_root: str | Path,
+) -> tuple[dict[str, Any], dict[str, Any] | None, list[dict[str, Any]], list[dict[str, Any]]]:
+    """Return the validated data we actually read, without re-opening it for reporting."""
     state_dir = _resolve_state_dir(project_root)
     base_required = {
         STATE_FILE_NAME: state_dir / STATE_FILE_NAME,
@@ -3449,6 +3501,12 @@ def validate_workspace(project_root: str | Path) -> dict[str, Any]:
     missing = sorted(name for name, path in base_required.items() if not _path_is_file(path))
     if missing:
         raise ValidationError(f"state workspace is missing files: {missing}")
+    required = {
+        **base_required,
+        EXPERT_FILE_NAME: state_dir / EXPERT_FILE_NAME,
+        LEARNING_FILE_NAME: state_dir / LEARNING_FILE_NAME,
+    }
+    before = {name: sha256_file(path) for name, path in required.items() if _path_is_file(path)}
     state, is_legacy = load_state_read_only(base_required[STATE_FILE_NAME])
     if is_legacy:
         if _path_exists(state_dir / LEARNING_FILE_NAME):
@@ -3459,12 +3517,7 @@ def validate_workspace(project_root: str | Path) -> dict[str, Any]:
         result["mode"] = "legacy_read_only"
         result["write_status"] = "not_written"
         result["migration"] = "not_available"
-        return result
-    required = {
-        **base_required,
-        EXPERT_FILE_NAME: state_dir / EXPERT_FILE_NAME,
-        LEARNING_FILE_NAME: state_dir / LEARNING_FILE_NAME,
-    }
+        return result, None, [], []
     missing_v3 = sorted(
         name for name in (EXPERT_FILE_NAME, LEARNING_FILE_NAME)
         if not _path_is_file(required[name])
@@ -3485,6 +3538,9 @@ def validate_workspace(project_root: str | Path) -> dict[str, Any]:
         state, ledger_records, question_records, search_runs, judgments, learning_records
     )
     _validate_route_trace_links(state, records)
+    files = {name: sha256_file(path) for name, path in sorted(required.items())}
+    if files != before or _resolve_state_dir(project_root) != state_dir:
+        raise ConcurrentModificationError("Workspace changed during inspection. Read it again.")
     return {
         "status": "pass",
         "mode": "read_only",
@@ -3497,11 +3553,119 @@ def validate_workspace(project_root: str | Path) -> dict[str, Any]:
         "search_run_count": len(search_runs),
         "expert_judgment_count": len(judgments),
         "learning_record_count": len(learning_records),
-        "files": {
-            name: sha256_file(path)
-            for name, path in sorted(required.items())
-        },
+        "files": files,
+    }, state, records, question_records
+
+
+def validate_workspace(project_root: str | Path) -> dict[str, Any]:
+    return _inspect_workspace(project_root)[0]
+
+
+def resume_workspace(project_root: str | Path) -> dict[str, Any]:
+    """Report recorded facts only. Appending a trace entry never selects a route."""
+    summary, state, records, questions = _inspect_workspace(project_root)
+    if state is None:
+        raise UnsupportedSchemaError("Use validate to inspect legacy history. Resume requires schema v3.")
+    pending = [q for q in questions if q["status"] in {"open", "blocked"}]
+    pending.sort(key=lambda q: not q["blocking"])
+    replaced = {r["supersedes"] for r in records if r["supersedes"]}
+    result = {
+        "status": "pass", "mode": "read_only", "write_status": "not_written",
+        "state_revision": summary["state_revision"], "research_goal": state["research_goal"],
+        "decision_record_count": len(records), "route_status": "no_committed_route",
+        "decision": None, "evidence": [], "pending": pending,
+        "blocking_count": sum(q["blocking"] for q in pending),
+        "revisit": [q for q in state["revisit_queue"] if q["decision_record_id"] not in replaced],
     }
+    current = state["current_route"]
+    if current is None:
+        return result
+    record_id = current["decision_record_id"]
+    decision = next(r for r in records if r["decision_record_id"] == record_id)
+    if record_id in replaced or decision["status"] == "superseded":
+        result.update(route_status="superseded", stale_record_id=record_id)
+        return result
+    result["route_status"] = "recorded"
+    result["decision"] = {key: decision[key] for key in (
+        "decision_record_id", "decision_id", "question", "status", "current_choice",
+        "rationale", "uncertainty", "missing_evidence", "next_high_information_action",
+        "revisit_condition", "stop_or_pivot_condition", "decision_support", "confidence",
+    )}
+    route = current["route"]
+    result["unknowns"] = route["unknowns"]
+    # A citation can play more than one role. Never turn counts into a vote.
+    roles = {"for": decision["evidence_for"], "against": decision["evidence_against"],
+             "route": route["evidence_used"]}
+    for source in state["evidence_index"]:
+        uses = [role for role, ids in roles.items() if source["evidence_id"] in ids]
+        if uses:
+            result["evidence"].append({
+                "roles": uses,
+                **{key: source[key] for key in (
+                    "evidence_id", "access_status", "verification_status",
+                    "limitations", "checked_at", "independence_status",
+                )},
+            })
+    return result
+
+
+def _brief_text(value: str | None) -> str:
+    """Keep untrusted notes on one line and out of Markdown syntax."""
+    import html
+    import unicodedata
+    value = " ".join((value or "").split())
+    text = "".join(c for c in value if unicodedata.category(c) not in {"Cc", "Cf", "Cs"})
+    if len(text) > 300:
+        text = text[:300] + "…（详见原记录）"
+    return re.sub(r"([\\*_{}\[\]#|~\x60])", r"\\\1", html.escape(text or "未记录"))
+
+
+def render_resume(report: Mapping[str, Any]) -> str:
+    clean = _brief_text
+    lines = ["# 研究接续单", "", f"研究目标　{clean(report['research_goal'])}", "",
+             "以下为已保存的记录，尚未重新核验来源或判断新结果。", ""]
+    if report["route_status"] == "no_committed_route":
+        lines.append(f"尚未指定当前决策。历史记录共 {report['decision_record_count']} 条。")
+    elif report["route_status"] == "superseded":
+        lines.append("原先指定的决策已被替代，请核对后再确定当前方向。")
+    else:
+        d = report["decision"]
+        label = {"open": "待讨论", "provisional": "暂定", "accepted": "已采纳",
+                 "blocked": "受阻", "rejected": "已否决", "reopened": "已重开"}[d["status"]]
+        lines += [f"## {clean(d['question'])}", "",
+                  f"- 当时的选择（{label}）　{clean(d['current_choice'])}",
+                  f"- 依据　{clean(d['rationale'])}", f"- 不确定之处　{clean(d['uncertainty'])}"]
+        gaps = list(dict.fromkeys(d["missing_evidence"] + report["unknowns"]))
+        lines.extend(f"- 还缺　{clean(gap)}" for gap in gaps)
+        support = d["decision_support"]
+        lines += ["", f"## 上次拟定的下一步 · {support['action_status']}", "",
+                  clean(d["next_high_information_action"]), ""]
+        lines.extend(f"- 适用前提　{clean(c)}" for c in support["applicability_conditions"])
+        changes = [d["revisit_condition"], *support["conditions_that_change_decision"]]
+        lines.extend(f"- 重新判断　{clean(c)}" for c in dict.fromkeys(changes) if c)
+        lines.append(f"- 停止或转向　{clean(d['stop_or_pivot_condition'])}")
+        if report["evidence"]:
+            lines += ["", "## 证据与局限", ""]
+            names = {"for": "支持", "against": "反对", "route": "选题依据"}
+            checks = {"verified": "已核验", "alternate_verified": "替代渠道核验",
+                      "blocked": "核验受阻", "unknown": "尚未核验"}
+            access = {"available": "可获取", "blocked": "访问受阻", "unknown": "访问情况未知"}
+            for src in report["evidence"]:
+                roles = "、".join(names[r] for r in src["roles"])
+                flag = checks[src["verification_status"]] + "，" + access[src["access_status"]]
+                lines.append(f"- {clean(src['evidence_id'])}（{roles}，{flag}）　"
+                             + clean("；".join(src["limitations"])))
+    if report["pending"]:
+        lines += ["", f"## 项目待解问题 · {report['blocking_count']} 项标记为阻塞", ""]
+        for q in report["pending"]:
+            tag = "阻塞" if q["blocking"] else "待查"
+            lines.append(f"- **{tag}**　{clean(q['question'])}　→　{clean(q['next_information_action'])}")
+    current_id = (report["decision"] or {}).get("decision_record_id")
+    others = [r for r in report["revisit"] if r["decision_record_id"] != current_id]
+    if others:
+        lines += ["", "## 其他需要回看的条件", ""]
+        lines.extend(f"- {clean(r['decision_record_id'])}　{clean(r['condition'])}" for r in others)
+    return "\n".join(lines)
 
 
 def _blocked_result(exc: Exception) -> dict[str, Any]:
@@ -3541,6 +3705,12 @@ def build_parser() -> argparse.ArgumentParser:
     validate_parser = subparsers.add_parser("validate", help="validate state and trace read-only")
     validate_parser.add_argument("project_root")
 
+    resume_parser = subparsers.add_parser(
+        "resume", help="review the last committed decision and unresolved questions without writing"
+    )
+    resume_parser.add_argument("project_root")
+    resume_parser.add_argument("--format", choices=("markdown", "json"), default="markdown")
+
     append_parser = subparsers.add_parser(
         "append",
         aliases=["append-decision", "append-trace"],
@@ -3575,6 +3745,15 @@ def build_parser() -> argparse.ArgumentParser:
     question_parser.add_argument("--record", required=True, help="strict JSON question record")
     question_parser.add_argument("--expected-questions-sha256")
     question_parser.add_argument("--expected-state-sha256")
+
+    status_parser = subparsers.add_parser(
+        "set-question-status", help="resolve or reopen a question without changing its wording"
+    )
+    status_parser.add_argument("project_root")
+    status_parser.add_argument("--question-id", required=True)
+    status_parser.add_argument("--status", required=True, choices=("open", "blocked", "answered", "closed"))
+    status_parser.add_argument("--expected-questions-sha256", required=True)
+    status_parser.add_argument("--expected-state-sha256", required=True)
 
     search_parser = subparsers.add_parser(
         "append-search-run",
@@ -3637,6 +3816,11 @@ def main(argv: Sequence[str] | None = None) -> int:
             )
         elif args.command == "validate":
             result = validate_workspace(args.project_root)
+        elif args.command == "resume":
+            result = resume_workspace(args.project_root)
+            if args.format == "markdown":
+                print(render_resume(result))
+                return 0
         elif args.command in {"append", "append-decision", "append-trace"}:
             record_path = Path(args.record)
             record = strict_json_loads(
@@ -3680,6 +3864,12 @@ def main(argv: Sequence[str] | None = None) -> int:
             result = append_question(
                 args.project_root,
                 record,
+                expected_questions_sha256=args.expected_questions_sha256,
+                expected_state_sha256=args.expected_state_sha256,
+            )
+        elif args.command == "set-question-status":
+            result = set_question_status(
+                args.project_root, args.question_id, args.status,
                 expected_questions_sha256=args.expected_questions_sha256,
                 expected_state_sha256=args.expected_state_sha256,
             )
