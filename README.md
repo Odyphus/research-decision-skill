@@ -4,7 +4,7 @@
 
 **实验做完了。下一个最值得花时间验证的问题是什么？**
 
-[开始使用](#开始使用) · [66 秒产品视频](#先看一段产品视频) · [29 Decisions 的来历](#为什么是-29-decisions) · [提问示例](QUICKSTART.md) · [English](PRODUCT_INTRO.md)
+[开始使用](#开始使用) · [40 秒产品视频](#先看一段产品视频) · [29 Decisions 的来历](#为什么是-29-decisions) · [提问示例](QUICKSTART.md) · [English](PRODUCT_INTRO.md)
 
 **[v0.8.0-preview](https://github.com/Odyphus/research-decision-skill/releases/tag/v0.8.0-preview)** · [Apache-2.0](LICENSE) · Codex / Claude Code / Copilot / Cursor / Gemini CLI
 
@@ -20,13 +20,9 @@
 
 ## 先看一段产品视频
 
-https://github.com/user-attachments/assets/d419080a-ab1c-4741-8e00-108bb2947fb8
+https://github.com/user-attachments/assets/d12217db-30e2-4f36-9ea6-826ba4fb7c88
 
-**66 秒 · 1080p · 无配音、无旁白 · 配乐与轻音效**
-
-[下载原始成片](https://github.com/Odyphus/research-decision-skill/releases/download/v0.7.0-preview/research-decision-66s-1080p.mp4) · [视频说明与画面文字](https://github.com/Odyphus/research-decision-skill/blob/main/docs/promo.md)
-
-视频中的对话、数据和检索过程是为讲解产品编写的示例；卡片空间是演示画面。实际使用入口是你所用 Agent 的对话。
+[下载横版 MP4](https://github.com/Odyphus/research-decision-skill/releases/download/v0.8.0-preview/research-decision-skill-Film.mp4) · [下载竖版 MP4](https://github.com/Odyphus/research-decision-skill/releases/download/v0.8.0-preview/research-decision-skill-Vertical.mp4) · [画面文字和复现方法](https://github.com/Odyphus/research-decision-skill/blob/main/docs/promo.md)
 
 ## 为什么是 29 Decisions
 
@@ -158,4 +154,4 @@ python -m unittest discover -s tests -v
 
 研究基础：[Price et al. (2021), *A Detailed Characterization of the Expert Problem-Solving Process in Science and Engineering*](https://doi.org/10.1187/cbe.20-12-0276)。本项目的路由、方法卡、状态与解释设计是原创产品适配，不代表 Price、Wieman 或其合作者的官方产品、授权或背书。
 
-原创 Skill 代码与文字采用 [Apache-2.0](LICENSE)；第三方方法保留各自来源与许可，见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) 与[归属说明](LICENSE_AND_ATTRIBUTION.md)。原始论文、完整翻译、私人反馈截图及未公开研究材料不随安装包分发。宣传片工程的单独许可见[视频说明](https://github.com/Odyphus/research-decision-skill/blob/main/docs/promo.md)。
+原创 Skill 代码与文字采用 [Apache-2.0](LICENSE)。第三方方法保留各自来源与许可，见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) 与[归属说明](LICENSE_AND_ATTRIBUTION.md)。原始论文、完整翻译、私人反馈截图及未公开研究材料不随安装包分发。旧版宣传片工程的单独许可见[归档说明](https://github.com/Odyphus/research-decision-skill/blob/main/docs/promo-66s.md)。

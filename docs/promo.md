@@ -1,41 +1,40 @@
-# Research Decision 产品宣传片
+# 99% 的准确率，换批以后还准吗？
 
-[观看 66 秒产品视频](https://github.com/user-attachments/assets/d419080a-ab1c-4741-8e00-108bb2947fb8) · [下载原始 MP4 与独立工程包](https://github.com/Odyphus/research-decision-skill/releases/tag/v0.7.0-preview)
+https://github.com/user-attachments/assets/d12217db-30e2-4f36-9ea6-826ba4fb7c88
 
-66 秒，1920 × 1080，30 fps。无配音、无旁白；包含原创配乐与 17 处轻音效。保留 29 Decisions 的 3D 卡片空间，用一条连续的研究情境说明产品逻辑。
+[下载横版 MP4](https://github.com/Odyphus/research-decision-skill/releases/download/v0.8.0-preview/research-decision-skill-Film.mp4) · [下载竖版 MP4](https://github.com/Odyphus/research-decision-skill/releases/download/v0.8.0-preview/research-decision-skill-Vertical.mp4) · [视频校验值](https://github.com/Odyphus/research-decision-skill/releases/download/v0.8.0-preview/VIDEO-SHA256SUMS.txt)
 
-## 画面讲了什么
+40 秒，横版 1920 × 1080、竖版 1080 × 1920，30 fps。画面配有中文说明、配乐和动作音效，静音也能看懂。
 
-| 时间 | 画面与文字 |
+## 片中的推理
+
+| 时间 | 线索 |
 | --- | --- |
-| 0–7 秒 | 面对反常结果：是测量出了问题，还是值得追踪的新线索？ |
-| 7–14 秒 | 29 Decisions：专家会先看什么？卡尔·维曼与合作者归纳了 29 种关键决策。 |
-| 14–20 秒 | 三个具体判断：哪些证据能信、还要补什么信息、什么时候该换个方向。 |
-| 20–28 秒 | 带入自己的研究：安装 Skill，告诉 AI 研究内容、已有结果与当前疑问。 |
-| 28–36 秒 | 查找相关经验：展示 NIST 与 Platt 的方法来源及支持位置。 |
-| 36–44 秒 | 找到下一步：解释建议、理由、依据与适用范围。 |
-| 44–52 秒 | 讲清楚判断：按需切换小白版与专业版。 |
-| 52–58 秒 | 带回新结果：沿用已有工作，更新受影响的判断。 |
-| 58–66 秒 | 从知道下一步，到逐渐形成自己的科研判断；产品名与仓库入口。 |
+| 0–4 秒 | 假设质检模型测试准确率为 99%。明天换一批零件，还准吗？ |
+| 4–8 秒 | 从 29 Decisions 里挑出一个问题。这次测试能回答换批的问题吗？ |
+| 8–12 秒 | 8 行合成数据里，测试日期全部晚于训练日期。 |
+| 12–16 秒 | 再看批次。4 条测试记录里有 3 条来自训练时出现过的 A、B 批。 |
+| 16–20 秒 | 未见过的只剩 D 批的 1 条记录。单凭它，很难判断换批后的表现。 |
+| 20–24 秒 | 下一轮留出多个完整的新批次，保持训练早于测试，测试批次不参与调参。 |
+| 24–28 秒 | 按批次记录测了多少、错了多少，分开看漏检和误报。 |
+| 28–32 秒 | 分开检查两件事。同一批次会跨两边吗？训练用到了未来的信息吗？ |
+| 32–36 秒 | 两周后重新打开研究接续单，找回依据、还缺的证据和重新判断的条件。 |
+| 36–40 秒 | 回到自己的研究。先告诉 Agent 已有什么结果、现在想判断什么。 |
 
-表中文字为画面内容的简短转述，便于查阅。视频中的数据、对话、检索与复测情境均为编写的演示，不是实际科研结果、实时检索录像或 Agent 实测。3D 卡片与操作界面是讲解画面；本 Skill 的使用入口仍是 Agent 对话。
+## 自己跑一遍
 
-## 下载文件
+在 Skill 目录执行以下命令，需要 Python 3.10 或以上版本。
 
-- `research-decision-66s-1080p.mp4`：用户确认的原始成片，H.264 / AAC。
-- `research-decision-promo-source.zip`：独立宣传片工程、原创音频、冻结的产品映射、构建与导出说明。无需把它装进 Skill。
-- 首页播放素材与原始成片使用相同的视频码流，仅将音频码率调整到 128 kbps，以符合附件大小限制。
-
-原始成片 SHA-256：
-
-```text
-1079a3d51ef888aa08af36a830d2d4af5942a8ac903754202b9488d2aa5bc79b
+```sh
+python -X utf8 scripts/audit_split.py examples/good/split-demo.csv --group batch --time day
 ```
 
-## 来源与许可
+[查看 8 行清单](../examples/good/split-demo.csv) · [逐行读结果](../examples/good/held-out-batches.md) · [生成自己的接续单](../QUICKSTART.md#接着上次的研究继续)
 
-29 Decisions 的研究来源为 [Price et al. (2021)](https://doi.org/10.1187/cbe.20-12-0276)。Carl Wieman 的诺贝尔奖为 2001 年物理学奖；本片未将该奖项归于 29 Decisions 研究。本项目是独立产品适配，不代表研究作者的官方产品或背书。
+片头的 99% 是假设。清单没有预测和标签，只能复现日期、批次和记录数的检查。片中的卡片和连线用于解释检查结果。日常使用时，在 Agent 对话中提供研究背景，也可以直接运行脚本。
 
-Skill 的 Apache-2.0 许可见仓库根目录。宣传片工程保留其单独的 **AGPL-3.0** 许可与依赖声明，详见工程包内 `LICENSE`、`NOTICE.md` 和 `SOURCE.md`。器乐配乐由本项目的确定性代码创作；动作音效来自归藏产品视频 Skill 的内置波形音效，工程包保留其来源声明。工程代码许可不自动改变成片中各项素材的归属与许可。
+29 Decisions 源自 [Price 等人的研究](https://doi.org/10.1187/cbe.20-12-0276)，卡片文字是本项目的中文概括。方法索引见 scikit-learn 的[分组交叉验证](https://scikit-learn.org/stable/modules/cross_validation.html#cross-validation-iterators-for-grouped-data)和[时间序列划分](https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.TimeSeriesSplit.html)。本例用自带脚本核对给定的拆分。
 
-私人参考视频、聊天截图、原始论文全文和未公开研究资料不在公开工程包中。
+## 旧版视频
+
+[66 秒版及其独立工程、许可、校验值](promo-66s.md)保留在 v0.7.0-preview。首页静态封面沿用其中的卡片画面。上面的 40 秒版为本次重新制作。
